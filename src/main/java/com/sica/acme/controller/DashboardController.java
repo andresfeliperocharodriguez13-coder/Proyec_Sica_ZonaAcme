@@ -1,4 +1,3 @@
-
 package com.sica.acme.controller;
 
 import com.sica.acme.model.Usuario;
@@ -13,6 +12,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import com.sica.acme.controller.ReporteController;
 
 public class DashboardController {
 
@@ -61,10 +61,33 @@ public class DashboardController {
 
     @FXML
     private void handleUsuarios() {
-        mostrarSeccion(
-                "Usuarios y roles",
-                "Administra los usuarios del sistema y sus respectivos roles y permisos."
-        );
+
+        if (usuario == null) {
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/sica/acme/view/usuarios-view.fxml"
+                    )
+            );
+
+            Node vista = loader.load();
+
+            UsuarioController controller = loader.getController();
+            controller.setUsuario(usuario);
+
+            contenidoCentral.getChildren().setAll(vista);
+
+        } catch (IOException e) {
+            mostrarAlerta(
+                    "Error al abrir Usuarios",
+                    "No fue posible cargar la pantalla de usuarios."
+            );
+
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -157,13 +180,36 @@ public class DashboardController {
             e.printStackTrace();
         }
     }
-
+    
     @FXML
     private void handleAprobaciones() {
-        mostrarSeccion(
-                "Aprobaciones",
-                "Revisa las solicitudes de acceso pendientes de aprobación."
-        );
+
+        if (usuario == null) {
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/sica/acme/view/aprobaciones-view.fxml"
+                    )
+            );
+
+            Node vista = loader.load();
+
+            AprobacionController controller = loader.getController();
+            controller.setUsuario(usuario);
+
+            contenidoCentral.getChildren().setAll(vista);
+
+        } catch (IOException e) {
+            mostrarAlerta(
+                    "Error",
+                    "No fue posible cargar el módulo de aprobaciones."
+            );
+
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -189,14 +235,30 @@ public class DashboardController {
             );
         }
     }
-
     @FXML
     private void handleReportes() {
-        mostrarSeccion(
-                "Reportes",
-                "Consulta información y reportes relacionados con el control de acceso."
-        );
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/sica/acme/view/reportes-view.fxml"
+                    )
+            );
+
+            Node vista = loader.load();
+
+            ReporteController controller = loader.getController();
+            controller.setUsuario(usuario);
+
+            contenidoCentral.getChildren().setAll(vista);
+
+        } catch (IOException e) {
+            mostrarAlerta(
+                    "Error",
+                    "No se pudo cargar el módulo de reportes: " + e.getMessage()
+            );
+        }
     }
+
 
     private void mostrarSeccion(
             String titulo,

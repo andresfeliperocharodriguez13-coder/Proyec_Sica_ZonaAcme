@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sica.acme.controller.UsuarioController"
+      stylesheets="@../styles/empresas.css"
+      spacing="20"
+      styleClass="empresas-root">
+
+    <VBox spacing="6" styleClass="empresas-header">
+
+        <Label text="Gestión de usuarios"
+               styleClass="titulo-seccion"/>
+
+        <Label text="Registra usuarios y asigna sus respectivos roles dentro de Zona Acme."
+               styleClass="descripcion-seccion"
+               wrapText="true"/>
+
+    </VBox>
+
+    <VBox spacing="15" styleClass="empresas-card">
+
+        <Label text="Registrar nuevo usuario"
+               styleClass="titulo-seccion"/>
+
+        <Separator/>
+
+        <VBox spacing="6">
+            <Label text="Nombre completo"/>
+
+            <TextField fx:id="txtNombre"
+                       promptText="Ingresa el nombre completo"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Correo electrónico"/>
+
+            <TextField fx:id="txtEmail"
+                       promptText="ejemplo@correo.com"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Contraseña"/>
+
+            <PasswordField fx:id="txtContrasena"
+                           promptText="Mínimo 8 caracteres"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Rol del usuario"/>
+
+            <ComboBox fx:id="cbRol"
+                      promptText="Selecciona un rol"
+                      maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox fx:id="contenedorEmpresa" spacing="6">
+
+            <Label text="Empresa asociada"/>
+
+            <ComboBox fx:id="cbEmpresa"
+                      promptText="Selecciona una empresa"
+                      maxWidth="Infinity"/>
+
+        </VBox>
+
+        <Separator/>
+
+        <HBox spacing="10">
+
+            <Button fx:id="btnCrear"
+                    text="Registrar usuario"
+                    onAction="#handleCrearUsuario"
+                    styleClass="boton-primario"/>
+
+            <Button text="Limpiar"
+                    onAction="#handleLimpiar"
+                    styleClass="boton-secundario"/>
+
+        </HBox>
+
+        <Label fx:id="lblEstado"
+               text="Completa los datos del formulario."
+               wrapText="true"/>
+
+    </VBox>
+
+</VBox>
+
+

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sica.acme.controller.ReporteController"
+      spacing="20"
+      styleClass="empresas-root"
+      stylesheets="@../styles/empresas.css">
+
+    <VBox spacing="5">
+        <Label text="Reportes del sistema"
+               styleClass="titulo-seccion"/>
+
+        <Label text="Resumen general del control de acceso."
+               styleClass="descripcion-seccion"/>
+    </VBox>
+
+    <HBox spacing="15">
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="empresa-card">
+            <Label text="Total de personas"/>
+            <Label fx:id="lblTotalPersonas"
+                   text="0"
+                   styleClass="titulo-seccion"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="empresa-card">
+            <Label text="Trabajadores"/>
+            <Label fx:id="lblTrabajadores"
+                   text="0"
+                   styleClass="titulo-seccion"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="empresa-card">
+            <Label text="Invitados"/>
+            <Label fx:id="lblInvitados"
+                   text="0"
+                   styleClass="titulo-seccion"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="15">
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="empresa-card">
+            <Label text="Total de visitas"/>
+            <Label fx:id="lblTotalVisitas"
+                   text="0"
+                   styleClass="titulo-seccion"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="empresa-card">
+            <Label text="Total de incidentes"/>
+            <Label fx:id="lblTotalIncidentes"
+                   text="0"
+                   styleClass="titulo-seccion"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" styleClass="empresa-card">
+        <Label text="Visitas por estado"
+               styleClass="titulo-seccion"/>
+
+        <VBox fx:id="contenedorEstados" spacing="8"/>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Actualizar reportes"
+                onAction="#handleActualizar"/>
+    </HBox>
+
+</VBox>

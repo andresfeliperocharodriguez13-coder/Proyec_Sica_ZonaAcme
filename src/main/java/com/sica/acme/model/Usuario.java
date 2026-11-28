@@ -1,5 +1,4 @@
 package com.sica.acme.model;
-
 public class Usuario {
     private int id;
     private String nombre;
@@ -7,17 +6,23 @@ public class Usuario {
     private String password;
     private Rol rol;
     private boolean estaActivo;
-
+    private Integer empresaId;
     public Usuario() {
     }
     public Usuario(int id, String nombre, String email,
                    String password, Rol rol, boolean estaActivo) {
+        this(id, nombre, email, password, rol, estaActivo, null);
+    }
+    public Usuario(int id, String nombre, String email,
+                   String password, Rol rol, boolean estaActivo,
+                   Integer empresaId) {
         this.id = id;
         this.nombre = nombre;
         this.email = email;
         this.password = password;
         this.rol = rol;
         this.estaActivo = estaActivo;
+        this.empresaId = empresaId;
     }
     public int getId() {
         return id;
@@ -54,5 +59,11 @@ public class Usuario {
     }
     public void setEstaActivo(boolean estaActivo) {
         this.estaActivo = estaActivo;
+    }
+    public Integer getEmpresaId() {
+        return empresaId;
+    }
+    public void setEmpresaId(Integer empresaId) {
+        this.empresaId = empresaId;
     }
 }

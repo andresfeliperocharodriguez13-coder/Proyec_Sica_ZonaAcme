@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.layout.StackPane?>
 
 <?import javafx.geometry.Insets?>
@@ -36,7 +36,7 @@
                 <Label fx:id="lblCorreo" styleClass="usuario-correo"/>
             </VBox>
 
-            <Button text="Cerrar sesiÃ³n"
+            <Button text="Cerrar sesión"
                     onAction="#handleCerrarSesion"
                     styleClass="boton-sesion"/>
         </HBox>
@@ -45,7 +45,7 @@
     <!-- Meni Lateral  -->
     <left>
         <VBox spacing="8" styleClass="sidebar">
-            <Label text="MENÃš PRINCIPAL"
+            <Label text="MENÚ PRINCIPAL"
                    styleClass="menu-titulo"/>
 
             <Button fx:id="btnInicio"
@@ -53,7 +53,7 @@
                     onAction="#handlePanelPrincipal"
                     styleClass="menu-button menu-button-active"/>
 
-            <Label text="GESTIÃ“N"
+            <Label text="GESTIÓN"
                    styleClass="menu-separador"/>
 
             <Button text="Usuarios y roles"
@@ -108,10 +108,10 @@
                    styleClass="contenido-descripcion"/>
 
             <VBox spacing="10" styleClass="contenido-card">
-                <Label text="PANEL DE INFORMACIÃ“N"
+                <Label text="PANEL DE INFORMACIÓN"
                        styleClass="card-titulo"/>
 
-                <Label text="Selecciona una opciÃ³n del menÃº lateral para comenzar."
+                <Label text="Selecciona una opción del menú lateral para comenzar."
                        wrapText="true"
                        styleClass="card-texto"/>
             </VBox>

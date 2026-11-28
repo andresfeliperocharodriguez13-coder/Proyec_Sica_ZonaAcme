@@ -1,4 +1,3 @@
-
 package com.sica.acme.controller;
 
 import com.sica.acme.model.Empresa;
@@ -11,6 +10,7 @@ import com.sica.acme.service.EmpresaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.PersonaService;
 
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -27,7 +27,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
-import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.scene.layout.HBox;
 import javafx.util.StringConverter;
 
 import java.sql.SQLException;
@@ -35,7 +35,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 public class PersonaController {
 
     @FXML
@@ -229,10 +228,24 @@ public class PersonaController {
                         "Invitado"
                 )
         );
+
         cbTipo.setPromptText("Selecciona el tipo");
         cbTipo.setValue("Trabajador");
 
         ComboBox<Empresa> cbEmpresa = crearComboEmpresas();
+
+        Button btnOtraEmpresa = new Button("Otra empresa...");
+        btnOtraEmpresa.setOnAction(
+                evento -> handleOtraEmpresa(cbEmpresa)
+        );
+
+        HBox contenedorEmpresa = new HBox(
+                10,
+                cbEmpresa,
+                btnOtraEmpresa
+        );
+
+        cbEmpresa.setPrefWidth(220);
 
         ComboBox<String> cbEstado = crearComboEstados();
 
@@ -251,7 +264,7 @@ public class PersonaController {
         formulario.add(cbTipo, 1, 2);
 
         formulario.add(new Label("Empresa:"), 0, 3);
-        formulario.add(cbEmpresa, 1, 3);
+        formulario.add(contenedorEmpresa, 1, 3);
 
         formulario.add(new Label("Estado:"), 0, 4);
         formulario.add(cbEstado, 1, 4);
@@ -349,6 +362,133 @@ public class PersonaController {
         });
     }
 
+    private void handleOtraEmpresa(ComboBox<Empresa> cbEmpresa) {
+
+        Dialog<Empresa> dialog = new Dialog<>();
+
+        dialog.setTitle("Registrar empresa");
+        dialog.setHeaderText("Agregar una empresa nueva");
+
+        ButtonType guardar = new ButtonType(
+                "Guardar empresa",
+                ButtonBar.ButtonData.OK_DONE
+        );
+
+        ButtonType cancelar = new ButtonType(
+                "Cancelar",
+                ButtonBar.ButtonData.CANCEL_CLOSE
+        );
+
+        dialog.getDialogPane().getButtonTypes().addAll(
+                guardar,
+                cancelar
+        );
+
+        TextField txtNombreEmpresa = new TextField();
+        txtNombreEmpresa.setPromptText("Nombre de la empresa");
+
+        TextField txtContacto = new TextField();
+        txtContacto.setPromptText("Nombre del contacto principal");
+
+        GridPane formulario = new GridPane();
+        formulario.setHgap(10);
+        formulario.setVgap(12);
+        formulario.setPadding(new Insets(20));
+
+        formulario.add(new Label("Empresa:"), 0, 0);
+        formulario.add(txtNombreEmpresa, 1, 0);
+
+        formulario.add(new Label("Contacto:"), 0, 1);
+        formulario.add(txtContacto, 1, 1);
+
+        dialog.getDialogPane().setContent(formulario);
+
+        Button botonGuardar = (Button)
+                dialog.getDialogPane().lookupButton(guardar);
+
+        botonGuardar.addEventFilter(
+                ActionEvent.ACTION,
+                evento -> {
+
+                    if (txtNombreEmpresa.getText() == null
+                            || txtNombreEmpresa.getText().isBlank()) {
+
+                        mostrarAlerta(
+                                Alert.AlertType.WARNING,
+                                "Nombre requerido",
+                                "Escribe el nombre de la empresa."
+                        );
+
+                        evento.consume();
+                    }
+                }
+        );
+
+        dialog.setResultConverter(boton -> {
+
+            if (boton == guardar) {
+                return new Empresa(
+                        0,
+                        txtNombreEmpresa.getText().trim(),
+                        txtContacto.getText().trim()
+                );
+            }
+
+            return null;
+        });
+
+        Optional<Empresa> resultado = dialog.showAndWait();
+
+        resultado.ifPresent(empresa -> {
+
+            try {
+                empresaService.crearEmpresa(empresa, usuario);
+
+                int nuevoId = empresa.getId();
+
+                cargarEmpresasDisponibles();
+
+                cbEmpresa.getItems().setAll(empresasDisponibles);
+
+                for (Empresa empresaCargada : empresasDisponibles) {
+
+                    if (empresaCargada.getId() == nuevoId) {
+                        cbEmpresa.setValue(empresaCargada);
+                        break;
+                    }
+                }
+
+                mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
+                        "Empresa registrada",
+                        "La empresa se creó y quedó seleccionada."
+                );
+
+            } catch (SecurityException e) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Acceso denegado",
+                        "Tu usuario no tiene permiso para crear empresas."
+                );
+
+            } catch (IllegalArgumentException e) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Datos inválidos",
+                        e.getMessage()
+                );
+
+            } catch (SQLException e) {
+                mostrarAlerta(
+                        Alert.AlertType.ERROR,
+                        "Error de base de datos",
+                        "No fue posible registrar la empresa."
+                );
+                e.printStackTrace();
+            }
+        });
+    }
+
     @FXML
     private void handleEditarPersona() {
 
@@ -398,20 +538,24 @@ public class PersonaController {
                         "Invitado"
                 )
         );
+
         cbTipo.setValue(personaSeleccionada.getTipoPersona());
 
         ComboBox<Empresa> cbEmpresa = crearComboEmpresas();
 
         for (Empresa empresa : empresasDisponibles) {
+
             if (personaSeleccionada.getEmpresaId() != null
                     && empresa.getId()
                     == personaSeleccionada.getEmpresaId()) {
+
                 cbEmpresa.setValue(empresa);
                 break;
             }
         }
 
         ComboBox<String> cbEstado = crearComboEstados();
+
         cbEstado.setValue(
                 obtenerNombreEstado(
                         personaSeleccionada.getEstadoAccesoId()
