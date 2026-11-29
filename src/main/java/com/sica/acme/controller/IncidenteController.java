@@ -2,8 +2,10 @@ package com.sica.acme.controller;
 
 import com.sica.acme.model.Incidente;
 import com.sica.acme.model.Usuario;
+import com.sica.acme.repository.AuditoriaRepository;
 import com.sica.acme.repository.IncidenteRepository;
 import com.sica.acme.repository.PermisoRepository;
+import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.service.IncidenteService;
 import com.sica.acme.service.PermisoService;
 
@@ -24,27 +26,37 @@ import javafx.scene.layout.GridPane;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
 public class IncidenteController {
-
-    @FXML private TableView<Incidente> tablaIncidentes;
-
-    @FXML private TableColumn<Incidente, String> colId;
-    @FXML private TableColumn<Incidente, String> colVisita;
-    @FXML private TableColumn<Incidente, String> colReportadoPor;
-    @FXML private TableColumn<Incidente, String> colFecha;
-    @FXML private TableColumn<Incidente, String> colDescripcion;
-
-    @FXML private Button btnNuevoIncidente;
-    @FXML private Button btnActualizar;
-
+    @FXML
+    private TableView<Incidente> tablaIncidentes;
+    @FXML
+    private TableColumn<Incidente, String> colId;
+    @FXML
+    private TableColumn<Incidente, String> colVisita;
+    @FXML
+    private TableColumn<Incidente, String> colReportadoPor;
+    @FXML
+    private TableColumn<Incidente, String> colFecha;
+    @FXML
+    private TableColumn<Incidente, String> colDescripcion;
+    @FXML
+    private Button btnNuevoIncidente;
+    @FXML
+    private Button btnActualizar;
     private Usuario usuario;
 
     private final PermisoService permisoService =
             new PermisoService(new PermisoRepository());
 
+    private final AuditoriaService auditoriaService =
+            new AuditoriaService(new AuditoriaRepository());
+
     private final IncidenteService incidenteService =
-            new IncidenteService(new IncidenteRepository(), permisoService);
+            new IncidenteService(
+                    new IncidenteRepository(),
+                    permisoService,
+                    auditoriaService
+            );
 
     private final DateTimeFormatter formatoFecha =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -59,16 +71,25 @@ public class IncidenteController {
     private void actualizarPermisos() {
         try {
             btnNuevoIncidente.setDisable(
-                    !permisoService.tienePermiso(usuario, "registrar_incidente")
+                    !permisoService.tienePermiso(
+                            usuario,
+                            "registrar_incidente"
+                    )
             );
 
             btnActualizar.setDisable(
-                    !permisoService.tienePermiso(usuario, "consultar_incidentes")
+                    !permisoService.tienePermiso(
+                            usuario,
+                            "consultar_incidentes"
+                    )
             );
 
         } catch (SQLException e) {
-            mostrarAlerta("Error", "No se pudieron consultar los permisos: "
-                    + e.getMessage());
+            mostrarAlerta(
+                    "Error",
+                    "No se pudieron consultar los permisos: "
+                            + e.getMessage()
+            );
         }
     }
 
@@ -83,7 +104,9 @@ public class IncidenteController {
             Integer visitaId = data.getValue().getVisitaId();
 
             return new SimpleStringProperty(
-                    visitaId == null ? "Sin visita" : String.valueOf(visitaId)
+                    visitaId == null
+                            ? "Sin visita"
+                            : String.valueOf(visitaId)
             );
         });
 
@@ -91,7 +114,9 @@ public class IncidenteController {
             Integer usuarioId = data.getValue().getReportadoPorId();
 
             return new SimpleStringProperty(
-                    usuarioId == null ? "No disponible" : String.valueOf(usuarioId)
+                    usuarioId == null
+                            ? "No disponible"
+                            : String.valueOf(usuarioId)
             );
         });
 
@@ -106,7 +131,9 @@ public class IncidenteController {
         });
 
         colDescripcion.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getDescripcion())
+                new SimpleStringProperty(
+                        data.getValue().getDescripcion()
+                )
         );
     }
 
@@ -119,7 +146,9 @@ public class IncidenteController {
                     FXCollections.observableArrayList(incidentes)
             );
 
-        } catch (SQLException | SecurityException | IllegalArgumentException e) {
+        } catch (SQLException | SecurityException
+                 | IllegalArgumentException e) {
+
             mostrarAlerta("Error", e.getMessage());
         }
     }
@@ -127,12 +156,17 @@ public class IncidenteController {
     @FXML
     private void handleNuevoIncidente() {
         Dialog<ButtonType> dialog = new Dialog<>();
+
         dialog.setTitle("Registrar incidente");
-        dialog.setHeaderText("Ingresa la información del incidente");
+        dialog.setHeaderText(
+                "Ingresa la información del incidente"
+        );
 
         ButtonType botonGuardar = new ButtonType("Guardar");
+
         dialog.getDialogPane().getButtonTypes().addAll(
-                botonGuardar, ButtonType.CANCEL
+                botonGuardar,
+                ButtonType.CANCEL
         );
 
         TextField txtVisitaId = new TextField();
@@ -149,6 +183,7 @@ public class IncidenteController {
 
         contenido.add(new Label("ID de visita:"), 0, 0);
         contenido.add(txtVisitaId, 1, 0);
+
         contenido.add(new Label("Descripción:"), 0, 1);
         contenido.add(txtDescripcion, 1, 1);
 
@@ -157,35 +192,58 @@ public class IncidenteController {
 
         dialog.showAndWait().ifPresent(resultado -> {
             if (resultado == botonGuardar) {
-                registrarIncidente(txtVisitaId.getText(),
-                        txtDescripcion.getText());
+                registrarIncidente(
+                        txtVisitaId.getText(),
+                        txtDescripcion.getText()
+                );
             }
         });
     }
 
-    private void registrarIncidente(String textoVisitaId, String descripcion) {
+    private void registrarIncidente(
+            String textoVisitaId,
+            String descripcion) {
+
         try {
             Integer visitaId = null;
 
-            if (textoVisitaId != null && !textoVisitaId.isBlank()) {
-                visitaId = Integer.parseInt(textoVisitaId.trim());
+            if (textoVisitaId != null
+                    && !textoVisitaId.isBlank()) {
+
+                visitaId = Integer.parseInt(
+                        textoVisitaId.trim()
+                );
             }
 
             Incidente incidente = new Incidente();
             incidente.setVisitaId(visitaId);
             incidente.setDescripcion(descripcion);
 
-            incidenteService.registrarIncidente(incidente, usuario);
+            incidenteService.registrarIncidente(
+                    incidente,
+                    usuario
+            );
 
-            mostrarAlerta("Éxito", "El incidente fue registrado correctamente.");
+            mostrarAlerta(
+                    "Éxito",
+                    "El incidente fue registrado correctamente."
+            );
+
             cargarIncidentes();
 
         } catch (NumberFormatException e) {
-            mostrarAlerta("Dato inválido",
-                    "El ID de la visita debe ser un número entero.");
+            mostrarAlerta(
+                    "Dato inválido",
+                    "El ID de la visita debe ser un número entero."
+            );
 
-        } catch (SQLException | SecurityException | IllegalArgumentException e) {
-            mostrarAlerta("No se pudo registrar el incidente", e.getMessage());
+        } catch (SQLException | SecurityException
+                 | IllegalArgumentException e) {
+
+            mostrarAlerta(
+                    "No se pudo registrar el incidente",
+                    e.getMessage()
+            );
         }
     }
 
@@ -194,7 +252,10 @@ public class IncidenteController {
         cargarIncidentes();
     }
 
-    private void mostrarAlerta(String titulo, String mensaje) {
+    private void mostrarAlerta(
+            String titulo,
+            String mensaje) {
+
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);

@@ -14,14 +14,17 @@ public class AuditoriaRepository {
             String tablaAfectada,
             Integer registroId,
             String detalles) throws SQLException {
+
         String sql = """
                 INSERT INTO bitacora_auditoria
                 (usuario_id, accion_realizada, tabla_afectada,
                  registro_id_afectado, detalles)
                 VALUES (?, ?, ?, ?, ?)
                 """;
+
         try (Connection conexion = ConnectionFactory.getConnection();
-             PreparedStatement statement = conexion.prepareStatement(sql)) {
+             PreparedStatement statement =
+                     conexion.prepareStatement(sql)) {
 
             if (usuarioId == null) {
                 statement.setNull(1, Types.INTEGER);
@@ -37,7 +40,9 @@ public class AuditoriaRepository {
             } else {
                 statement.setInt(4, registroId);
             }
+
             statement.setString(5, detalles);
+
             statement.executeUpdate();
         }
     }

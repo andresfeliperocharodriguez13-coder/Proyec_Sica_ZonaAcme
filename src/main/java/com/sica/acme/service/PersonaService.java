@@ -1,4 +1,3 @@
-
 package com.sica.acme.service;
 
 import com.sica.acme.model.Persona;
@@ -9,21 +8,24 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 public class PersonaService {
-
     private final PersonaRepositoryInterface personaRepository;
     private final PermisoService permisoService;
+    private final AuditoriaService auditoriaService;
 
     public PersonaService(
             PersonaRepositoryInterface personaRepository,
-            PermisoService permisoService) {
+            PermisoService permisoService,
+            AuditoriaService auditoriaService) {
 
         this.personaRepository =
                 Objects.requireNonNull(personaRepository);
 
         this.permisoService =
                 Objects.requireNonNull(permisoService);
+
+        this.auditoriaService =
+                Objects.requireNonNull(auditoriaService);
     }
 
     public void crearPersona(Persona persona, Usuario usuario)
@@ -40,6 +42,14 @@ public class PersonaService {
         }
 
         personaRepository.crear(persona);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Registrar persona",
+                "personas",
+                persona.getId(),
+                "Se registró la persona: " + persona.getNombre()
+        );
     }
 
     public List<Persona> listarPersonas(Usuario usuario)
@@ -83,7 +93,21 @@ public class PersonaService {
                     "El documento ya pertenece a otra persona.");
         }
 
-        return personaRepository.actualizar(persona);
+        boolean actualizado =
+                personaRepository.actualizar(persona);
+
+        if (actualizado) {
+            auditoriaService.registrarAccion(
+                    usuario,
+                    "Actualizar persona",
+                    "personas",
+                    persona.getId(),
+                    "Se actualizaron los datos de: "
+                            + persona.getNombre()
+            );
+        }
+
+        return actualizado;
     }
 
     private void verificarPermiso(

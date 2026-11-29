@@ -26,6 +26,10 @@
     </VBox>
 
     <HBox spacing="10">
+    
+        <Button text="Ver código QR"
+        onAction="#handleVerQR"
+        styleClass="boton-secundario"/>
 
         <Button fx:id="btnNuevaVisita"
                 text="+ Nueva visita"

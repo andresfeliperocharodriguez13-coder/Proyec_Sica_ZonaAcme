@@ -65,7 +65,8 @@ public class PersonaController {
     private final PersonaService personaService =
             new PersonaService(
                     new PersonaRepository(),
-                    new PermisoService(new PermisoRepository())
+                    new PermisoService(new PermisoRepository()),
+                    new AuditoriaService(new AuditoriaRepository())
             );
 
     private final EmpresaService empresaService =

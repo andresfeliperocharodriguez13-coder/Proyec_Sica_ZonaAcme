@@ -4,101 +4,83 @@ import com.sica.acme.model.Persona;
 import com.sica.acme.model.Usuario;
 import com.sica.acme.model.Visita;
 import com.sica.acme.repository.AuditoriaRepository;
-import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.repository.PersonaRepository;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.VisitaRepository;
-
+import com.sica.acme.service.AuditoriaService;
+import com.sica.acme.service.CodigoQRService;
 import com.sica.acme.service.PersonaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.VisitaService;
-
 import javafx.collections.FXCollections;
-import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-
 import javafx.fxml.FXML;
-
+import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.beans.property.ReadOnlyStringWrapper;
-
 import javafx.util.StringConverter;
-
 import java.sql.SQLException;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public class VisitaController {
-
     @FXML private TableView<Visita> tablaVisitas;
-
     @FXML private TableColumn<Visita, String> colId;
     @FXML private TableColumn<Visita, String> colPersona;
     @FXML private TableColumn<Visita, String> colAnfitrion;
     @FXML private TableColumn<Visita, String> colFecha;
     @FXML private TableColumn<Visita, String> colEstado;
     @FXML private TableColumn<Visita, String> colPlaca;
-
     @FXML private Button btnNuevaVisita;
     @FXML private Button btnAprobar;
     @FXML private Button btnRechazar;
     @FXML private Button btnEntrada;
     @FXML private Button btnSalida;
     @FXML private Button btnActualizar;
-
     private Usuario usuario;
-
     private final PermisoService permisoService =
             new PermisoService(new PermisoRepository());
-
     private final AuditoriaService auditoriaService =
-        new AuditoriaService(new AuditoriaRepository());
-
-        private final VisitaService visitaService =
-                new VisitaService(
-                        new VisitaRepository(),
-                        permisoService,
-                        auditoriaService
-                );
-
+            new AuditoriaService(new AuditoriaRepository());
+    private final VisitaService visitaService =
+            new VisitaService(
+                    new VisitaRepository(),
+                    permisoService,
+                    auditoriaService
+            );
     private final PersonaService personaService =
             new PersonaService(
                     new PersonaRepository(),
-                    permisoService
+                    permisoService,
+                    auditoriaService
             );
+    // Servicio para generar códigos QR
+    private final CodigoQRService codigoQRService =
+            new CodigoQRService();
 
     private final Map<Integer, String> nombresPersonas =
             new HashMap<>();
-
     @FXML
     private void initialize() {
-
         configurarTabla();
     }
-
     public void setUsuario(Usuario usuario) {
-
         this.usuario = usuario;
-
         actualizarPermisos();
         cargarPersonas();
         cargarVisitas();
     }
-
     // Configurar las columnas de la tabla
     private void configurarTabla() {
-
         colId.setCellValueFactory(data ->
                 new ReadOnlyStringWrapper(
                         String.valueOf(data.getValue().getId())
                 )
         );
-
         colPersona.setCellValueFactory(data -> {
 
             int personaId = data.getValue().getPersonaId();
@@ -144,14 +126,13 @@ public class VisitaController {
             return new ReadOnlyStringWrapper(resultado);
         });
 
-        colEstado.setCellValueFactory(data -> {
-
-            return new ReadOnlyStringWrapper(
-                    obtenerNombreEstado(
-                            data.getValue().getEstadoVisitaId()
-                    )
-            );
-        });
+        colEstado.setCellValueFactory(data ->
+                new ReadOnlyStringWrapper(
+                        obtenerNombreEstado(
+                                data.getValue().getEstadoVisitaId()
+                        )
+                )
+        );
 
         colPlaca.setCellValueFactory(data -> {
 
@@ -397,13 +378,10 @@ public class VisitaController {
                     );
 
                     if (cmbAnfitrion.getValue() != null) {
-
                         visita.setAnfitrionId(
                                 cmbAnfitrion.getValue().getId()
                         );
-
                     } else {
-
                         visita.setAnfitrionId(null);
                     }
 
@@ -526,6 +504,53 @@ public class VisitaController {
         );
     }
 
+    // Mostrar el código QR de la visita seleccionada
+    @FXML
+    private void handleVerQR() {
+
+        Visita seleccionada =
+                tablaVisitas.getSelectionModel().getSelectedItem();
+
+        if (seleccionada == null) {
+
+            mostrarAlerta(
+                    "Selecciona una visita",
+                    "Debes seleccionar una visita para generar su QR."
+            );
+
+            return;
+        }
+
+        try {
+
+            javafx.scene.image.Image imagenQR =
+                    codigoQRService.generarQR(seleccionada.getId());
+
+            ImageView visor = new ImageView(imagenQR);
+
+            visor.setFitWidth(280);
+            visor.setFitHeight(280);
+            visor.setPreserveRatio(true);
+
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+
+            alerta.setTitle("Código QR de la visita");
+            alerta.setHeaderText(
+                    "Código QR - Visita #" + seleccionada.getId()
+            );
+
+            alerta.getDialogPane().setContent(visor);
+            alerta.showAndWait();
+
+        } catch (Exception e) {
+
+            mostrarAlerta(
+                    "Error al generar QR",
+                    e.getMessage()
+            );
+        }
+    }
+
     // Ejecutar acciones sobre la visita seleccionada
     private void ejecutarAccion(
             String mensaje,
@@ -567,7 +592,6 @@ public class VisitaController {
 
     @FunctionalInterface
     private interface OperacionVisita {
-
         void ejecutar(int id) throws SQLException;
     }
 
@@ -583,7 +607,6 @@ public class VisitaController {
     private String obtenerNombreEstado(int estadoId) {
 
         return switch (estadoId) {
-
             case 1 -> "Dentro";
             case 2 -> "Fuera";
             case 3 -> "Pendiente de aprobación";
@@ -607,7 +630,9 @@ public class VisitaController {
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(
-                mensaje == null ? "Ha ocurrido un error." : mensaje
+                mensaje == null
+                        ? "Ha ocurrido un error."
+                        : mensaje
         );
 
         alerta.showAndWait();
@@ -624,7 +649,6 @@ public class VisitaController {
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
-
         alerta.showAndWait();
     }
 }

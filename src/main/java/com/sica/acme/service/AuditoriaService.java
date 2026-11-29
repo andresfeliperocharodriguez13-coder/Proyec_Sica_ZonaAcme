@@ -21,7 +21,9 @@ public class AuditoriaService {
             Integer registroId,
             String detalles) throws SQLException {
 
-        Integer usuarioId = usuario != null ? usuario.getId() : null;
+        Integer usuarioId = usuario != null
+                ? usuario.getId()
+                : null;
 
         auditoriaRepository.registrar(
                 usuarioId,

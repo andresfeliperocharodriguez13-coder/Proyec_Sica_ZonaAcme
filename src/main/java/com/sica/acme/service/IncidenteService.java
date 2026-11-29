@@ -6,17 +6,20 @@ import com.sica.acme.repository.IncidenteRepositoryInterface;
 
 import java.sql.SQLException;
 import java.util.List;
-
+import java.util.Objects;
 public class IncidenteService {
-
     private final IncidenteRepositoryInterface incidenteRepository;
     private final PermisoService permisoService;
+    private final AuditoriaService auditoriaService;
 
     public IncidenteService(
             IncidenteRepositoryInterface incidenteRepository,
-            PermisoService permisoService) {
-        this.incidenteRepository = incidenteRepository;
-        this.permisoService = permisoService;
+            PermisoService permisoService,
+            AuditoriaService auditoriaService) {
+
+        this.incidenteRepository = Objects.requireNonNull(incidenteRepository);
+        this.permisoService = Objects.requireNonNull(permisoService);
+        this.auditoriaService = Objects.requireNonNull(auditoriaService);
     }
 
     public void registrarIncidente(Incidente incidente, Usuario usuario)
@@ -34,16 +37,18 @@ public class IncidenteService {
             );
         }
 
-        if (incidente == null ||
-                incidente.getDescripcion() == null ||
-                incidente.getDescripcion().isBlank()) {
+        if (incidente == null
+                || incidente.getDescripcion() == null
+                || incidente.getDescripcion().isBlank()) {
+
             throw new IllegalArgumentException(
                     "La descripción del incidente es obligatoria."
             );
         }
 
-        if (incidente.getVisitaId() != null &&
-                incidente.getVisitaId() <= 0) {
+        if (incidente.getVisitaId() != null
+                && incidente.getVisitaId() <= 0) {
+
             throw new IllegalArgumentException(
                     "El identificador de la visita no es válido."
             );
@@ -52,6 +57,20 @@ public class IncidenteService {
         incidente.setReportadoPorId(usuario.getId());
 
         incidenteRepository.crear(incidente);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Registrar incidente",
+                "incidentes",
+                incidente.getId(),
+                "Se registró un incidente"
+                        + (incidente.getVisitaId() != null
+                        ? " relacionado con la visita "
+                        + incidente.getVisitaId()
+                        : " sin visita relacionada")
+                        + ". Descripción: "
+                        + incidente.getDescripcion()
+        );
     }
 
     public List<Incidente> listarIncidentes(Usuario usuario)
