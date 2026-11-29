@@ -1,4 +1,3 @@
-
 package com.sica.acme.service;
 
 import com.sica.acme.model.Empresa;
@@ -9,18 +8,19 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 public class EmpresaService {
-
     private final EmpresaRepositoryInterface empresaRepository;
     private final PermisoService permisoService;
+    private final AuditoriaService auditoriaService;
 
     public EmpresaService(
             EmpresaRepositoryInterface empresaRepository,
-            PermisoService permisoService) {
+            PermisoService permisoService,
+            AuditoriaService auditoriaService) {
 
         this.empresaRepository = Objects.requireNonNull(empresaRepository);
         this.permisoService = Objects.requireNonNull(permisoService);
+        this.auditoriaService = Objects.requireNonNull(auditoriaService);
     }
 
     public void crearEmpresa(Empresa empresa, Usuario usuario)
@@ -36,6 +36,14 @@ public class EmpresaService {
 
         empresa.setNombre(empresa.getNombre().trim());
         empresaRepository.crear(empresa);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Crear empresa",
+                "empresas",
+                empresa.getId(),
+                "Se creó la empresa: " + empresa.getNombre()
+        );
     }
 
     public List<Empresa> listarEmpresas(Usuario usuario)
@@ -77,7 +85,19 @@ public class EmpresaService {
 
         empresa.setNombre(empresa.getNombre().trim());
 
-        return empresaRepository.actualizar(empresa);
+        boolean actualizado = empresaRepository.actualizar(empresa);
+
+        if (actualizado) {
+            auditoriaService.registrarAccion(
+                    usuario,
+                    "Actualizar empresa",
+                    "empresas",
+                    empresa.getId(),
+                    "Se actualizó la empresa: " + empresa.getNombre()
+            );
+        }
+
+        return actualizado;
     }
 
     public boolean eliminarEmpresa(int id, Usuario usuario)
@@ -91,7 +111,26 @@ public class EmpresaService {
         }
 
         try {
-            return empresaRepository.eliminar(id);
+            Optional<Empresa> empresaEncontrada =
+                    empresaRepository.buscarPorId(id);
+
+            boolean eliminada = empresaRepository.eliminar(id);
+
+            if (eliminada) {
+                String nombre = empresaEncontrada
+                        .map(Empresa::getNombre)
+                        .orElse("Empresa ID " + id);
+
+                auditoriaService.registrarAccion(
+                        usuario,
+                        "Eliminar empresa",
+                        "empresas",
+                        id,
+                        "Se eliminó la empresa: " + nombre
+                );
+            }
+
+            return eliminada;
 
         } catch (SQLException e) {
             if (e.getSQLState() != null

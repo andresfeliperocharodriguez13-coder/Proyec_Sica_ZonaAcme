@@ -3,7 +3,8 @@ package com.sica.acme.controller;
 import com.sica.acme.model.Persona;
 import com.sica.acme.model.Usuario;
 import com.sica.acme.model.Visita;
-
+import com.sica.acme.repository.AuditoriaRepository;
+import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.repository.PersonaRepository;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.VisitaRepository;
@@ -32,7 +33,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 public class VisitaController {
 
     @FXML private TableView<Visita> tablaVisitas;
@@ -56,11 +56,15 @@ public class VisitaController {
     private final PermisoService permisoService =
             new PermisoService(new PermisoRepository());
 
-    private final VisitaService visitaService =
-            new VisitaService(
-                    new VisitaRepository(),
-                    permisoService
-            );
+    private final AuditoriaService auditoriaService =
+        new AuditoriaService(new AuditoriaRepository());
+
+        private final VisitaService visitaService =
+                new VisitaService(
+                        new VisitaRepository(),
+                        permisoService,
+                        auditoriaService
+                );
 
     private final PersonaService personaService =
             new PersonaService(

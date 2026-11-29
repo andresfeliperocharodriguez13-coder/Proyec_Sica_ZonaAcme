@@ -1,4 +1,3 @@
-
 package com.sica.acme.service;
 
 import com.sica.acme.model.Usuario;
@@ -10,20 +9,18 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 public class VisitaService {
-
     private final VisitaRepositoryInterface visitaRepository;
     private final PermisoService permisoService;
-
+    private final AuditoriaService auditoriaService;
     public VisitaService(
             VisitaRepositoryInterface visitaRepository,
-            PermisoService permisoService) {
-
+            PermisoService permisoService,
+            AuditoriaService auditoriaService) {
         this.visitaRepository = Objects.requireNonNull(visitaRepository);
         this.permisoService = Objects.requireNonNull(permisoService);
+        this.auditoriaService = Objects.requireNonNull(auditoriaService);
     }
-
     // Registrar una visita
     public void registrarVisita(Visita visita, Usuario usuario)
             throws SQLException {
@@ -46,6 +43,14 @@ public class VisitaService {
         visita.setFechaSalida(null);
 
         visitaRepository.crear(visita);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Registrar visita",
+                "visitas",
+                visita.getId(),
+                "Se registró una nueva visita."
+        );
     }
 
     // Listar todas las visitas
@@ -90,6 +95,14 @@ public class VisitaService {
         visita.setVisitaAprobadaPor(usuario.getId());
 
         visitaRepository.actualizar(visita);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Aprobar visita",
+                "visitas",
+                visita.getId(),
+                "Se aprobó la visita."
+        );
     }
 
     // Rechazar una visita pendiente
@@ -111,6 +124,14 @@ public class VisitaService {
         visita.setVisitaAprobadaPor(null);
 
         visitaRepository.actualizar(visita);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Rechazar visita",
+                "visitas",
+                visita.getId(),
+                "Se rechazó la visita."
+        );
     }
 
     // Registrar la entrada de una persona
@@ -130,6 +151,14 @@ public class VisitaService {
         visita.setFechaEntrada(LocalDateTime.now());
 
         visitaRepository.actualizar(visita);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Registrar entrada",
+                "visitas",
+                visita.getId(),
+                "Se registró la entrada de la persona."
+        );
     }
 
     // Registrar la salida de una persona
@@ -149,6 +178,14 @@ public class VisitaService {
         visita.setFechaSalida(LocalDateTime.now());
 
         visitaRepository.actualizar(visita);
+
+        auditoriaService.registrarAccion(
+                usuario,
+                "Registrar salida",
+                "visitas",
+                visita.getId(),
+                "Se registró la salida de la persona."
+        );
     }
 
     // Obtener una visita existente

@@ -3,10 +3,12 @@ package com.sica.acme.controller;
 import com.sica.acme.model.Empresa;
 import com.sica.acme.model.Rol;
 import com.sica.acme.model.Usuario;
+import com.sica.acme.repository.AuditoriaRepository;
 import com.sica.acme.repository.EmpresaRepository;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.RolRepository;
 import com.sica.acme.repository.UsuarioRepository;
+import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.service.EmpresaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.UsuarioService;
@@ -53,10 +55,11 @@ public class UsuarioController {
                     permisoService
             );
     private final EmpresaService empresaService =
-            new EmpresaService(
-                    new EmpresaRepository(),
-                    permisoService
-            );
+        new EmpresaService(
+                new EmpresaRepository(),
+                permisoService,
+                new AuditoriaService(new AuditoriaRepository())
+        );
     @FXML
     private void initialize() {
         configurarCombos();

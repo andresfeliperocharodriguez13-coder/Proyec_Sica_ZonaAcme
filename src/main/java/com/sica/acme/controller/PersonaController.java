@@ -3,9 +3,11 @@ package com.sica.acme.controller;
 import com.sica.acme.model.Empresa;
 import com.sica.acme.model.Persona;
 import com.sica.acme.model.Usuario;
+import com.sica.acme.repository.AuditoriaRepository;
 import com.sica.acme.repository.EmpresaRepository;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.PersonaRepository;
+import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.service.EmpresaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.PersonaService;
@@ -65,10 +67,11 @@ public class PersonaController {
             );
 
     private final EmpresaService empresaService =
-            new EmpresaService(
-                    new EmpresaRepository(),
-                    new PermisoService(new PermisoRepository())
-            );
+        new EmpresaService(
+                new EmpresaRepository(),
+                new PermisoService(new PermisoRepository()),
+                new AuditoriaService(new AuditoriaRepository())
+        );
 
     private Usuario usuario;
 

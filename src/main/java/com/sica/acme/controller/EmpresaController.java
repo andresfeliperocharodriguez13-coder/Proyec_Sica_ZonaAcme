@@ -1,4 +1,3 @@
-
 package com.sica.acme.controller;
 
 import com.sica.acme.model.Empresa;
@@ -27,6 +26,8 @@ import javafx.scene.layout.GridPane;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
+import com.sica.acme.repository.AuditoriaRepository;
+import com.sica.acme.service.AuditoriaService;
 
 public class EmpresaController {
 
@@ -43,10 +44,11 @@ public class EmpresaController {
     private TableColumn<Empresa, String> colContacto;
 
     private final EmpresaService empresaService =
-            new EmpresaService(
-                    new EmpresaRepository(),
-                    new PermisoService(new PermisoRepository())
-            );
+        new EmpresaService(
+                new EmpresaRepository(),
+                new PermisoService(new PermisoRepository()),
+                new AuditoriaService(new AuditoriaRepository())
+        );
 
     private Usuario usuario;
 

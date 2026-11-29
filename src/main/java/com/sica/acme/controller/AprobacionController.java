@@ -2,7 +2,8 @@ package com.sica.acme.controller;
 
 import com.sica.acme.model.Usuario;
 import com.sica.acme.model.Visita;
-
+import com.sica.acme.repository.AuditoriaRepository;
+import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.VisitaRepository;
 
@@ -37,11 +38,15 @@ public class AprobacionController {
     private final PermisoService permisoService =
             new PermisoService(new PermisoRepository());
 
-    private final VisitaService visitaService =
-            new VisitaService(
-                    new VisitaRepository(),
-                    permisoService
-            );
+    private final AuditoriaService auditoriaService =
+        new AuditoriaService(new AuditoriaRepository());
+
+        private final VisitaService visitaService =
+                new VisitaService(
+                        new VisitaRepository(),
+                        permisoService,
+                        auditoriaService
+                );
 
     @FXML
     private void initialize() {
