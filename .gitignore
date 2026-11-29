@@ -5,3 +5,5 @@ target/
 *.class
 .env
 /database/backup_sica.sql
+
+data/rostros/

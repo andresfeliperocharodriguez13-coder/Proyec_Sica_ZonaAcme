@@ -11,6 +11,7 @@ import com.sica.acme.service.AuditoriaService;
 import com.sica.acme.service.EmpresaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.PersonaService;
+import com.sica.acme.service.ReconocimientoFacialService;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
@@ -37,6 +38,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
 public class PersonaController {
 
     @FXML
@@ -67,11 +69,14 @@ public class PersonaController {
             );
 
     private final EmpresaService empresaService =
-        new EmpresaService(
-                new EmpresaRepository(),
-                new PermisoService(new PermisoRepository()),
-                new AuditoriaService(new AuditoriaRepository())
-        );
+            new EmpresaService(
+                    new EmpresaRepository(),
+                    new PermisoService(new PermisoRepository()),
+                    new AuditoriaService(new AuditoriaRepository())
+            );
+
+    private final ReconocimientoFacialService reconocimientoFacialService =
+            new ReconocimientoFacialService();
 
     private Usuario usuario;
 
@@ -118,7 +123,6 @@ public class PersonaController {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
-
         cargarEmpresasDisponibles();
         cargarPersonas();
     }
@@ -490,6 +494,134 @@ public class PersonaController {
                 e.printStackTrace();
             }
         });
+    }
+
+    // REGISTRO FACIAL
+
+    @FXML
+    private void handleRegistrarRostro() {
+
+        Persona personaSeleccionada =
+                tablaPersonas.getSelectionModel().getSelectedItem();
+
+        if (personaSeleccionada == null) {
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Selección requerida",
+                    "Selecciona tu propio registro en la tabla."
+            );
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Registro facial");
+        confirmacion.setHeaderText("¿Deseas registrar tu rostro?");
+        confirmacion.setContentText(
+                "Se capturarán 20 muestras temporales de tu rostro. "
+                + "Las imágenes no se guardarán como fotografías."
+        );
+
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+
+        if (respuesta.isEmpty()
+                || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            reconocimientoFacialService.registrarRostro(
+                    personaSeleccionada.getId()
+            );
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Registro facial exitoso",
+                    "El rostro quedó registrado para "
+                            + personaSeleccionada.getNombre()
+                            + ". Ya puedes probar el reconocimiento."
+            );
+
+        } catch (Exception e) {
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error en el registro facial",
+                    e.getMessage() == null
+                            ? "No fue posible registrar el rostro."
+                            : e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+    // PRUEBA DE RECONOCIMIENTO FACIAL
+
+    @FXML
+    private void handleProbarReconocimiento() {
+
+        try {
+            int personaId =
+                    reconocimientoFacialService.reconocerRostro();
+
+            if (personaId == -1) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Rostro no reconocido",
+                        "No se pudo identificar el rostro."
+                );
+                return;
+            }
+
+            List<Persona> personas =
+                    personaService.listarPersonas(usuario);
+
+            Optional<Persona> personaEncontrada = personas.stream()
+                    .filter(persona -> persona.getId() == personaId)
+                    .findFirst();
+
+            if (personaEncontrada.isEmpty()) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Persona no encontrada",
+                        "El modelo reconoció el ID " + personaId
+                                + ", pero no aparece en los registros disponibles."
+                );
+                return;
+            }
+
+            Persona persona = personaEncontrada.get();
+
+            String estado = obtenerNombreEstado(
+                    persona.getEstadoAccesoId()
+            );
+
+            String mensaje = "Persona identificada: "
+                    + persona.getNombre()
+                    + "\nDocumento: "
+                    + persona.getDocumentoIdentidad()
+                    + "\nEstado de acceso: "
+                    + estado
+                    + "\n\nLa identificación facial no autoriza "
+                    + "automáticamente una entrada. SICA debe verificar "
+                    + "las reglas y aprobaciones correspondientes.";
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Reconocimiento facial",
+                    mensaje
+            );
+
+        } catch (Exception e) {
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error de reconocimiento",
+                    e.getMessage() == null
+                            ? "No fue posible realizar el reconocimiento."
+                            : e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
     }
 
     @FXML

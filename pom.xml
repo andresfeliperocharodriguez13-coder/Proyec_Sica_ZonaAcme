@@ -46,6 +46,19 @@
             <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
+                <!-- Reconocimiento facial y acceso a la cámara -->
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>opencv-platform</artifactId>
+            <version>4.14.0-1.5.14</version>
+        </dependency>
+
+        <!-- Generación y lectura de códigos QR -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.5.4</version>
+        </dependency>
 
     </dependencies>
 

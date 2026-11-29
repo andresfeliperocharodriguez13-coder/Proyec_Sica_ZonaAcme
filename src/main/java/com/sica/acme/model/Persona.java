@@ -1,6 +1,5 @@
 package com.sica.acme.model;
 public class Persona {
-
     private int id;
     private String nombre;
     private String documentoIdentidad;
@@ -8,7 +7,6 @@ public class Persona {
     private String tipoPersona;
     private int estadoAccesoId;
     private String urlFoto;
-
     public Persona() {
     }
     public Persona(int id, String nombre, String documentoIdentidad,

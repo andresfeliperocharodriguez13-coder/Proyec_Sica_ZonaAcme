@@ -39,6 +39,14 @@
                 onAction="#handleActualizar"
                 styleClass="boton-secundario"/>
 
+        <Button text="Registrar mi rostro"
+                onAction="#handleRegistrarRostro"
+                styleClass="boton-primario"/>
+
+        <Button text="Probar reconocimiento"
+                onAction="#handleProbarReconocimiento"
+                styleClass="boton-secundario"/>
+
     </HBox>
 
     <VBox spacing="12"
