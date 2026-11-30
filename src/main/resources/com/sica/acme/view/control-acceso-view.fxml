@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sica.acme.controller.ControlAccesoController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #f1f5f9;
+                           -fx-background: #f1f5f9;">
+
+            <content>
+                <VBox spacing="20" style="-fx-padding: 25;">
+
+                    <VBox spacing="5">
+                        <Label text="CENTRO DE CONTROL DE ACCESO"
+                               style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                        <Label text="Identificación y validación de trabajadores e invitados"
+                               style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                    </VBox>
+
+                    <HBox spacing="18">
+
+                        <VBox spacing="16"
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 22;">
+
+                            <Label text="IDENTIFICACIÓN"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+
+                            <Label fx:id="lblNombrePersona"
+                                   text="Esperando identificación"
+                                   wrapText="true"
+                                   style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                            <HBox spacing="8">
+                                <Label text="Documento:" style="-fx-font-weight: bold;"/>
+                                <Label fx:id="lblDocumento" text="-"/>
+                            </HBox>
+
+                            <HBox spacing="8">
+                                <Label text="Tipo:" style="-fx-font-weight: bold;"/>
+                                <Label fx:id="lblTipoPersona" text="-"/>
+                            </HBox>
+
+                            <HBox spacing="8">
+                                <Label text="Empresa:" style="-fx-font-weight: bold;"/>
+                                <Label fx:id="lblEmpresa" text="-"/>
+                            </HBox>
+
+                            <HBox spacing="8">
+                                <Label text="Estado:" style="-fx-font-weight: bold;"/>
+                                <Label fx:id="lblEstadoAcceso" text="-"/>
+                            </HBox>
+
+                            <Region VBox.vgrow="ALWAYS"/>
+
+                            <Button fx:id="btnReconocerRostro"
+                                    text="Identificar por rostro"
+                                    onAction="#handleReconocerRostro"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #7c3aed; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 12;"/>
+
+                            <Button text="Seleccionar imagen QR"
+                                    onAction="#handleSeleccionarQR"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #1d4ed8; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 12;"/>
+
+                            <Button fx:id="btnRegistrarMovimiento"
+                                    text="REGISTRAR MOVIMIENTO"
+                                    onAction="#handleRegistrarMovimiento"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #15803d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 12;"/>
+
+                            <Button text="Limpiar identificación"
+                                    onAction="#handleLimpiar"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #e2e8f0; -fx-text-fill: #334155; -fx-background-radius: 8; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <VBox spacing="15"
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 22;">
+
+                            <Label text="RESULTADO DE VALIDACIÓN"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+
+                            <Label fx:id="lblResultado"
+                                   text="SIN IDENTIFICAR"
+                                   wrapText="true"
+                                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #64748b;"/>
+
+                            <Label fx:id="lblInstruccion"
+                                   text="Selecciona una imagen QR o utiliza la cámara."
+                                   wrapText="true"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #475569;"/>
+
+                            <Region VBox.vgrow="ALWAYS"/>
+
+                            <Label text="REGLAS DE ACCESO"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+
+                            <Label text="• Trabajadores: deben estar activos."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+
+                            <Label text="• Invitados: necesitan una visita aprobada para hoy."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+
+                            <Label text="• Personas con prohibición: acceso denegado."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #475569;"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 20;">
+
+                        <Label text="ÚLTIMOS MOVIMIENTOS"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                        <TableView fx:id="tablaMovimientos"
+                                   prefHeight="220">
+
+                            <columns>
+                                <TableColumn fx:id="colPersona"
+                                             text="ID Persona"
+                                             prefWidth="120"/>
+
+                                <TableColumn fx:id="colMovimiento"
+                                             text="Movimiento"
+                                             prefWidth="160"/>
+
+                                <TableColumn fx:id="colFecha"
+                                             text="Fecha y hora"
+                                             prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

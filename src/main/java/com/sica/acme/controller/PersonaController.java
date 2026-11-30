@@ -4,17 +4,29 @@ import com.sica.acme.model.Empresa;
 import com.sica.acme.model.Persona;
 import com.sica.acme.model.Usuario;
 import com.sica.acme.repository.AuditoriaRepository;
+import com.sica.acme.repository.CredencialPersonaRepository;
 import com.sica.acme.repository.EmpresaRepository;
 import com.sica.acme.repository.PermisoRepository;
 import com.sica.acme.repository.PersonaRepository;
 import com.sica.acme.service.AuditoriaService;
+import com.sica.acme.service.CredencialPersonaService;
 import com.sica.acme.service.EmpresaService;
 import com.sica.acme.service.PermisoService;
 import com.sica.acme.service.PersonaService;
 import com.sica.acme.service.ReconocimientoFacialService;
 
-import javafx.beans.property.ReadOnlyStringWrapper;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import javax.imageio.ImageIO;
+
 import javafx.collections.FXCollections;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -28,19 +40,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelReader;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
-
-import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
 public class PersonaController {
-
     @FXML
     private TableView<Persona> tablaPersonas;
 
@@ -79,6 +86,11 @@ public class PersonaController {
     private final ReconocimientoFacialService reconocimientoFacialService =
             new ReconocimientoFacialService();
 
+    private final CredencialPersonaService credencialPersonaService =
+            new CredencialPersonaService(
+                    new CredencialPersonaRepository()
+            );
+
     private Usuario usuario;
 
     private List<Empresa> empresasDisponibles = List.of();
@@ -90,19 +102,19 @@ public class PersonaController {
     private void initialize() {
 
         colId.setCellValueFactory(
-                new PropertyValueFactory<>("id")
+                new javafx.scene.control.cell.PropertyValueFactory<>("id")
         );
 
         colNombre.setCellValueFactory(
-                new PropertyValueFactory<>("nombre")
+                new javafx.scene.control.cell.PropertyValueFactory<>("nombre")
         );
 
         colDocumento.setCellValueFactory(
-                new PropertyValueFactory<>("documentoIdentidad")
+                new javafx.scene.control.cell.PropertyValueFactory<>("documentoIdentidad")
         );
 
         colTipo.setCellValueFactory(
-                new PropertyValueFactory<>("tipoPersona")
+                new javafx.scene.control.cell.PropertyValueFactory<>("tipoPersona")
         );
 
         colEmpresa.setCellValueFactory(
@@ -201,6 +213,8 @@ public class PersonaController {
         cargarPersonas();
     }
 
+    // REGISTRAR PERSONA
+
     @FXML
     private void handleNuevaPersona() {
 
@@ -243,6 +257,7 @@ public class PersonaController {
         ComboBox<Empresa> cbEmpresa = crearComboEmpresas();
 
         Button btnOtraEmpresa = new Button("Otra empresa...");
+
         btnOtraEmpresa.setOnAction(
                 evento -> handleOtraEmpresa(cbEmpresa)
         );
@@ -345,6 +360,8 @@ public class PersonaController {
                         "La persona se registró correctamente."
                 );
 
+                mostrarOpcionesIdentificacion(persona);
+
             } catch (SecurityException e) {
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
@@ -369,6 +386,367 @@ public class PersonaController {
             }
         });
     }
+
+    // OPCIONES QR Y REGISTRO FACIAL
+
+    private void mostrarOpcionesIdentificacion(Persona persona) {
+
+        ButtonType generarQR = new ButtonType(
+                "Generar código QR",
+                ButtonBar.ButtonData.YES
+        );
+
+        ButtonType registrarRostro = new ButtonType(
+                "Registrar rostro",
+                ButtonBar.ButtonData.NO
+        );
+
+        ButtonType ambas = new ButtonType(
+                "Realizar ambas",
+                ButtonBar.ButtonData.OTHER
+        );
+
+        ButtonType ahoraNo = new ButtonType(
+                "Ahora no",
+                ButtonBar.ButtonData.CANCEL_CLOSE
+        );
+
+        Alert opciones = new Alert(
+                Alert.AlertType.CONFIRMATION
+        );
+
+        opciones.setTitle("Identificación de persona");
+        opciones.setHeaderText(
+                "¿Cómo deseas identificar a " + persona.getNombre() + "?"
+        );
+
+        opciones.setContentText(
+                "Puedes generar su código QR, registrar su rostro "
+                        + "o configurar ambos métodos."
+        );
+
+        opciones.getButtonTypes().setAll(
+                generarQR,
+                registrarRostro,
+                ambas,
+                ahoraNo
+        );
+
+        Optional<ButtonType> respuesta = opciones.showAndWait();
+
+        if (respuesta.isEmpty()) {
+            return;
+        }
+
+        if (respuesta.get() == generarQR) {
+            mostrarCodigoQR(persona);
+
+        } else if (respuesta.get() == registrarRostro) {
+            registrarRostro(persona);
+
+        } else if (respuesta.get() == ambas) {
+            mostrarCodigoQR(persona);
+            registrarRostro(persona);
+        }
+    }
+
+    // GENERAR Y MOSTRAR QR PERSONAL
+
+    private void mostrarCodigoQR(Persona persona) {
+
+        try {
+            Image imagenQR =
+                    credencialPersonaService.generarCredencial(
+                            persona.getId()
+                    );
+
+            ImageView vistaQR = new ImageView(imagenQR);
+
+            vistaQR.setFitWidth(280);
+            vistaQR.setFitHeight(280);
+            vistaQR.setPreserveRatio(true);
+            vistaQR.setSmooth(false);
+
+            ButtonType descargarQR = new ButtonType(
+                    "Descargar PNG",
+                    ButtonBar.ButtonData.YES
+            );
+
+            ButtonType cerrar = new ButtonType(
+                    "Cerrar",
+                    ButtonBar.ButtonData.CANCEL_CLOSE
+            );
+
+            Alert alerta = new Alert(
+                    Alert.AlertType.CONFIRMATION
+            );
+
+            alerta.setTitle("Código QR personal");
+            alerta.setHeaderText(
+                    "Credencial de " + persona.getNombre()
+            );
+
+            alerta.setContentText(
+                    "Este código identifica a la persona en SICA. "
+                            + "No autoriza automáticamente su ingreso.\n\n"
+                            + "Puedes descargarlo para utilizarlo posteriormente "
+                            + "en el módulo de control de acceso."
+            );
+
+            alerta.setGraphic(vistaQR);
+            alerta.getDialogPane().setPrefWidth(450);
+
+            alerta.getButtonTypes().setAll(
+                    descargarQR,
+                    cerrar
+            );
+
+            Optional<ButtonType> respuesta = alerta.showAndWait();
+
+            if (respuesta.isPresent()
+                    && respuesta.get() == descargarQR) {
+
+                guardarCodigoQR(persona, imagenQR);
+            }
+
+        } catch (Exception e) {
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error al generar el QR",
+                    e.getMessage() == null
+                            ? "No fue posible generar la credencial."
+                            : e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+    // DESCARGAR QR COMO IMAGEN PNG
+
+    private void guardarCodigoQR(Persona persona, Image imagenQR) {
+
+        try {
+            FileChooser selector = new FileChooser();
+
+            selector.setTitle("Guardar código QR");
+
+            selector.setInitialFileName(
+                    "QR_" + persona.getNombre()
+                            .replaceAll("[\\\\/:*?\"<>|]", "_")
+                            + "_" + persona.getId() + ".png"
+            );
+
+            selector.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter(
+                            "Imagen PNG",
+                            "*.png"
+                    )
+            );
+
+            File archivo = selector.showSaveDialog(
+                    tablaPersonas.getScene().getWindow()
+            );
+
+            if (archivo == null) {
+                return;
+            }
+
+            if (!archivo.getName().toLowerCase().endsWith(".png")) {
+                archivo = new File(archivo.getAbsolutePath() + ".png");
+            }
+
+            int ancho = (int) imagenQR.getWidth();
+            int alto = (int) imagenQR.getHeight();
+
+            BufferedImage imagen = new BufferedImage(
+                    ancho,
+                    alto,
+                    BufferedImage.TYPE_INT_ARGB
+            );
+
+            PixelReader lector = imagenQR.getPixelReader();
+
+            for (int y = 0; y < alto; y++) {
+                for (int x = 0; x < ancho; x++) {
+
+                    imagen.setRGB(
+                            x,
+                            y,
+                            lector.getArgb(x, y)
+                    );
+                }
+            }
+
+            ImageIO.write(imagen, "png", archivo);
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "QR descargado",
+                    "La credencial de "
+                            + persona.getNombre()
+                            + " se guardó correctamente en:\n"
+                            + archivo.getAbsolutePath()
+            );
+
+        } catch (Exception e) {
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error al descargar",
+                    "No fue posible guardar el código QR."
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+    // REGISTRO FACIAL
+
+    @FXML
+    private void handleRegistrarRostro() {
+
+        Persona personaSeleccionada =
+                tablaPersonas.getSelectionModel().getSelectedItem();
+
+        if (personaSeleccionada == null) {
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Selección requerida",
+                    "Selecciona una persona de la tabla."
+            );
+            return;
+        }
+
+        registrarRostro(personaSeleccionada);
+    }
+
+    private void registrarRostro(Persona persona) {
+
+        Alert confirmacion = new Alert(
+                Alert.AlertType.CONFIRMATION
+        );
+
+        confirmacion.setTitle("Registro facial");
+
+        confirmacion.setHeaderText(
+                "¿Deseas registrar el rostro de "
+                        + persona.getNombre() + "?"
+        );
+
+        confirmacion.setContentText(
+                "Se capturarán 20 muestras temporales del rostro. "
+                        + "Las imágenes no se guardarán como fotografías."
+        );
+
+        Optional<ButtonType> respuesta =
+                confirmacion.showAndWait();
+
+        if (respuesta.isEmpty()
+                || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            reconocimientoFacialService.registrarRostro(
+                    persona.getId()
+            );
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Registro facial exitoso",
+                    "El rostro quedó registrado para "
+                            + persona.getNombre()
+                            + ". Ya puedes probar el reconocimiento."
+            );
+
+        } catch (Exception e) {
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error en el registro facial",
+                    e.getMessage() == null
+                            ? "No fue posible registrar el rostro."
+                            : e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+    // PRUEBA DE RECONOCIMIENTO FACIAL
+
+    @FXML
+    private void handleProbarReconocimiento() {
+
+        try {
+            int personaId =
+                    reconocimientoFacialService.reconocerRostro();
+
+            if (personaId == -1) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Rostro no reconocido",
+                        "No se pudo identificar el rostro."
+                );
+                return;
+            }
+
+            List<Persona> personas =
+                    personaService.listarPersonas(usuario);
+
+            Optional<Persona> personaEncontrada = personas.stream()
+                    .filter(persona -> persona.getId() == personaId)
+                    .findFirst();
+
+            if (personaEncontrada.isEmpty()) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Persona no encontrada",
+                        "El modelo reconoció el ID " + personaId
+                                + ", pero no aparece en los registros disponibles."
+                );
+                return;
+            }
+
+            Persona persona = personaEncontrada.get();
+
+            String estado = obtenerNombreEstado(
+                    persona.getEstadoAccesoId()
+            );
+
+            String mensaje = "Persona identificada: "
+                    + persona.getNombre()
+                    + "\nDocumento: "
+                    + persona.getDocumentoIdentidad()
+                    + "\nEstado de acceso: "
+                    + estado
+                    + "\n\nLa identificación facial no autoriza "
+                    + "automáticamente una entrada. SICA debe verificar "
+                    + "las reglas y aprobaciones correspondientes.";
+
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Reconocimiento facial",
+                    mensaje
+            );
+
+        } catch (Exception e) {
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error de reconocimiento",
+                    e.getMessage() == null
+                            ? "No fue posible realizar el reconocimiento."
+                            : e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
+    }
+
+    // REGISTRAR EMPRESA DESDE EL FORMULARIO
 
     private void handleOtraEmpresa(ComboBox<Empresa> cbEmpresa) {
 
@@ -497,133 +875,7 @@ public class PersonaController {
         });
     }
 
-    // REGISTRO FACIAL
-
-    @FXML
-    private void handleRegistrarRostro() {
-
-        Persona personaSeleccionada =
-                tablaPersonas.getSelectionModel().getSelectedItem();
-
-        if (personaSeleccionada == null) {
-            mostrarAlerta(
-                    Alert.AlertType.WARNING,
-                    "Selección requerida",
-                    "Selecciona tu propio registro en la tabla."
-            );
-            return;
-        }
-
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Registro facial");
-        confirmacion.setHeaderText("¿Deseas registrar tu rostro?");
-        confirmacion.setContentText(
-                "Se capturarán 20 muestras temporales de tu rostro. "
-                + "Las imágenes no se guardarán como fotografías."
-        );
-
-        Optional<ButtonType> respuesta = confirmacion.showAndWait();
-
-        if (respuesta.isEmpty()
-                || respuesta.get() != ButtonType.OK) {
-            return;
-        }
-
-        try {
-            reconocimientoFacialService.registrarRostro(
-                    personaSeleccionada.getId()
-            );
-
-            mostrarAlerta(
-                    Alert.AlertType.INFORMATION,
-                    "Registro facial exitoso",
-                    "El rostro quedó registrado para "
-                            + personaSeleccionada.getNombre()
-                            + ". Ya puedes probar el reconocimiento."
-            );
-
-        } catch (Exception e) {
-            mostrarAlerta(
-                    Alert.AlertType.ERROR,
-                    "Error en el registro facial",
-                    e.getMessage() == null
-                            ? "No fue posible registrar el rostro."
-                            : e.getMessage()
-            );
-
-            e.printStackTrace();
-        }
-    }
-
-    // PRUEBA DE RECONOCIMIENTO FACIAL
-
-    @FXML
-    private void handleProbarReconocimiento() {
-
-        try {
-            int personaId =
-                    reconocimientoFacialService.reconocerRostro();
-
-            if (personaId == -1) {
-                mostrarAlerta(
-                        Alert.AlertType.WARNING,
-                        "Rostro no reconocido",
-                        "No se pudo identificar el rostro."
-                );
-                return;
-            }
-
-            List<Persona> personas =
-                    personaService.listarPersonas(usuario);
-
-            Optional<Persona> personaEncontrada = personas.stream()
-                    .filter(persona -> persona.getId() == personaId)
-                    .findFirst();
-
-            if (personaEncontrada.isEmpty()) {
-                mostrarAlerta(
-                        Alert.AlertType.WARNING,
-                        "Persona no encontrada",
-                        "El modelo reconoció el ID " + personaId
-                                + ", pero no aparece en los registros disponibles."
-                );
-                return;
-            }
-
-            Persona persona = personaEncontrada.get();
-
-            String estado = obtenerNombreEstado(
-                    persona.getEstadoAccesoId()
-            );
-
-            String mensaje = "Persona identificada: "
-                    + persona.getNombre()
-                    + "\nDocumento: "
-                    + persona.getDocumentoIdentidad()
-                    + "\nEstado de acceso: "
-                    + estado
-                    + "\n\nLa identificación facial no autoriza "
-                    + "automáticamente una entrada. SICA debe verificar "
-                    + "las reglas y aprobaciones correspondientes.";
-
-            mostrarAlerta(
-                    Alert.AlertType.INFORMATION,
-                    "Reconocimiento facial",
-                    mensaje
-            );
-
-        } catch (Exception e) {
-            mostrarAlerta(
-                    Alert.AlertType.ERROR,
-                    "Error de reconocimiento",
-                    e.getMessage() == null
-                            ? "No fue posible realizar el reconocimiento."
-                            : e.getMessage()
-            );
-
-            e.printStackTrace();
-        }
-    }
+    // EDITAR PERSONA
 
     @FXML
     private void handleEditarPersona() {
@@ -823,6 +1075,8 @@ public class PersonaController {
             }
         });
     }
+
+    // COMPONENTES AUXILIARES
 
     private ComboBox<Empresa> crearComboEmpresas() {
 

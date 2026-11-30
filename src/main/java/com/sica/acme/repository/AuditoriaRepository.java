@@ -1,13 +1,12 @@
 package com.sica.acme.repository;
 
 import com.sica.acme.infrastructure.database.ConnectionFactory;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Types;
-
 public class AuditoriaRepository {
+
     public void registrar(
             Integer usuarioId,
             String accion,

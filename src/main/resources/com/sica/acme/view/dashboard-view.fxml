@@ -1,122 +1,176 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.StackPane?>
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.sica.acme.controller.DashboardController"
-            stylesheets="@../styles/dashboard.css"
             prefWidth="1100"
             prefHeight="700"
-            styleClass="dashboard-root">
+            stylesheets="@../styles/dashboard.css"
+            style="-fx-background-color: #f1f5f9;">
 
-    <!-- el encabezado -->
+    <!-- BARRA SUPERIOR -->
     <top>
         <HBox alignment="CENTER_LEFT"
-              spacing="15"
-              styleClass="topbar">
+              spacing="20"
+              style="-fx-background-color: #0f172a; -fx-padding: 15 25 15 25;">
 
-            <Label text="SICA" styleClass="logo"/>
+            <VBox spacing="3">
+                <Label text="SICA"
+                       style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;"/>
 
-            <Label text="Sistema Integrado de Control de Acceso"
-                   styleClass="topbar-subtitle"/>
+                <Label text="Sistema Integrado de Control de Acceso"
+                       style="-fx-font-size: 11px; -fx-text-fill: #cbd5e1;"/>
+            </VBox>
 
-            <Region HBox.hgrow="ALWAYS"/>
+            <HBox HBox.hgrow="ALWAYS"/>
 
             <VBox alignment="CENTER_RIGHT" spacing="3">
-                <Label fx:id="lblNombre" styleClass="usuario-nombre"/>
-                <Label fx:id="lblRol" styleClass="usuario-rol"/>
-                <Label fx:id="lblCorreo" styleClass="usuario-correo"/>
+                <Label fx:id="lblNombre"
+                       text="Usuario"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                <Label fx:id="lblCorreo"
+                       text="correo@ejemplo.com"
+                       style="-fx-font-size: 11px; -fx-text-fill: #cbd5e1;"/>
+
+                <Label fx:id="lblRol"
+                       text="Rol"
+                       style="-fx-font-size: 11px; -fx-text-fill: #93c5fd;"/>
             </VBox>
 
             <Button text="Cerrar sesión"
                     onAction="#handleCerrarSesion"
-                    styleClass="boton-sesion"/>
+                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 9 15 9 15;"/>
         </HBox>
     </top>
 
-    <!-- Meni Lateral  -->
+    <!-- MENÚ LATERAL -->
     <left>
-        <VBox spacing="8" styleClass="sidebar">
+        <VBox spacing="9"
+              prefWidth="225"
+              style="-fx-background-color: #172554; -fx-padding: 22 14 20 14;">
+
             <Label text="MENÚ PRINCIPAL"
-                   styleClass="menu-titulo"/>
+                   style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 0 0 10 8;"/>
 
             <Button fx:id="btnInicio"
                     text="Panel principal"
                     onAction="#handlePanelPrincipal"
-                    styleClass="menu-button menu-button-active"/>
+                    maxWidth="Infinity"
+                    styleClass="menu-button"/>
 
-            <Label text="GESTIÓN"
-                   styleClass="menu-separador"/>
+            <Label text="ADMINISTRACIÓN"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
 
             <Button text="Usuarios y roles"
                     onAction="#handleUsuarios"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
             <Button text="Empresas"
                     onAction="#handleEmpresas"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
             <Button text="Personas"
                     onAction="#handlePersonas"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Label text="CONTROL DE ACCESO"
-                   styleClass="menu-separador"/>
+            <Label text="OPERACIONES"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
 
             <Button text="Visitas"
                     onAction="#handleVisitas"
+                    maxWidth="Infinity"
+                    styleClass="menu-button"/>
+
+            <Button text="Control de acceso"
+                    onAction="#handleControlAcceso"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
             <Button text="Aprobaciones"
                     onAction="#handleAprobaciones"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
             <Button text="Incidentes"
                     onAction="#handleIncidentes"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Label text="CONSULTAS"
-                   styleClass="menu-separador"/>
+            <Label text="INFORMACIÓN"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
 
             <Button text="Reportes"
                     onAction="#handleReportes"
+                    maxWidth="Infinity"
                     styleClass="menu-button"/>
+
         </VBox>
     </left>
 
-    <!-- El contenido Central -->
+    <!-- CONTENIDO CENTRAL -->
+    <center>
+        <StackPane fx:id="contenidoCentral"
+                   style="-fx-background-color: #f1f5f9;">
 
-<center>
-    <StackPane fx:id="contenidoCentral">
+            <VBox alignment="TOP_LEFT"
+                  spacing="18"
+                  style="-fx-padding: 35;">
 
-        <VBox spacing="18" styleClass="contenido">
-            <Label fx:id="lblTituloContenido"
-                   text="Bienvenido a SICA"
-                   styleClass="contenido-titulo"/>
+                <VBox spacing="7">
+                    <Label fx:id="lblTituloContenido"
+                           text="Bienvenido a SICA"
+                           style="-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
 
-            <Label fx:id="lblDescripcionContenido"
-                   text="Sistema de control de acceso de Zona Acme."
-                   wrapText="true"
-                   styleClass="contenido-descripcion"/>
+                    <Label fx:id="lblDescripcionContenido"
+                           text="Sistema de control de acceso de Zona Acme."
+                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                </VBox>
 
-            <VBox spacing="10" styleClass="contenido-card">
-                <Label text="PANEL DE INFORMACIÓN"
-                       styleClass="card-titulo"/>
+                <VBox spacing="12"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 25;">
 
-                <Label text="Selecciona una opción del menú lateral para comenzar."
-                       wrapText="true"
-                       styleClass="card-texto"/>
+                    <Label text="Panel de administración"
+                           style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+                    <Label text="Desde este panel puedes administrar los usuarios, empresas y personas registradas, gestionar visitas, controlar los accesos y consultar la información del sistema."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+
+                </VBox>
+
+                <VBox spacing="8"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: #dbeafe; -fx-background-radius: 14; -fx-padding: 22;">
+
+                    <Label text="CONTROL Y SEGURIDAD"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1d4ed8;"/>
+
+                    <Label text="SICA centraliza la gestión de accesos de Zona Acme."
+                           wrapText="true"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+                    <Label text="Utiliza el menú lateral para ingresar a cada módulo del sistema."
+                           wrapText="true"
+                           style="-fx-font-size: 13px; -fx-text-fill: #1e40af;"/>
+
+                </VBox>
+
             </VBox>
-        </VBox>
 
-    </StackPane>
-</center>
+        </StackPane>
+    </center>
+
 </BorderPane>

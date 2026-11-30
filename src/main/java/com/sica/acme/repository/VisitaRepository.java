@@ -1,4 +1,3 @@
-
 package com.sica.acme.repository;
 
 import com.sica.acme.infrastructure.database.ConnectionFactory;
@@ -10,6 +9,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
+import java.sql.Date;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -117,6 +119,71 @@ public class VisitaRepository implements VisitaRepositoryInterface {
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(mapearVisita(resultSet));
+                }
+            }
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Visita> buscarVisitaAprobadaPorPersonaYFecha(
+            int personaId, LocalDate fecha) throws SQLException {
+
+        String sql = """
+                SELECT id, persona_id, anfitrion_id,
+                       fecha_programada, fecha_entrada,
+                       fecha_salida, estado_visita_id,
+                       vehiculo_placa, visita_aprobada_por
+                FROM visitas
+                WHERE persona_id = ?
+                  AND DATE(fecha_programada) = ?
+                  AND estado_visita_id = 4
+                ORDER BY fecha_programada DESC
+                LIMIT 1
+                """;
+
+        try (Connection connection = ConnectionFactory.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, personaId);
+            statement.setDate(2, Date.valueOf(fecha));
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(mapearVisita(resultSet));
+                }
+            }
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Visita> buscarVisitaDentroPorPersona(
+            int personaId) throws SQLException {
+
+        String sql = """
+                SELECT id, persona_id, anfitrion_id,
+                       fecha_programada, fecha_entrada,
+                       fecha_salida, estado_visita_id,
+                       vehiculo_placa, visita_aprobada_por
+                FROM visitas
+                WHERE persona_id = ?
+                  AND estado_visita_id = 1
+                ORDER BY fecha_entrada DESC
+                LIMIT 1
+                """;
+
+        try (Connection connection = ConnectionFactory.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, personaId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {

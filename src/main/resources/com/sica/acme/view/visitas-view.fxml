@@ -15,21 +15,19 @@
       styleClass="empresas-root">
 
     <VBox spacing="6" styleClass="empresas-header">
-
         <Label text="Control de visitas"
                styleClass="titulo-seccion"/>
 
-        <Label text="Registra, consulta y controla los ingresos y salidas de trabajadores e invitados."
+        <Label text="Registra, consulta y gestiona las solicitudes de visitas."
                styleClass="descripcion-seccion"
                wrapText="true"/>
-
     </VBox>
 
     <HBox spacing="10">
-    
+
         <Button text="Ver código QR"
-        onAction="#handleVerQR"
-        styleClass="boton-secundario"/>
+                onAction="#handleVerQR"
+                styleClass="boton-secundario"/>
 
         <Button fx:id="btnNuevaVisita"
                 text="+ Nueva visita"
@@ -44,16 +42,6 @@
         <Button fx:id="btnRechazar"
                 text="Rechazar"
                 onAction="#handleRechazarVisita"
-                styleClass="boton-secundario"/>
-
-        <Button fx:id="btnEntrada"
-                text="Registrar entrada"
-                onAction="#handleRegistrarEntrada"
-                styleClass="boton-secundario"/>
-
-        <Button fx:id="btnSalida"
-                text="Registrar salida"
-                onAction="#handleRegistrarSalida"
                 styleClass="boton-secundario"/>
 
         <Button fx:id="btnActualizar"
@@ -75,7 +63,6 @@
                    VBox.vgrow="ALWAYS">
 
             <columns>
-
                 <TableColumn fx:id="colId"
                              text="ID"
                              prefWidth="55"/>
@@ -99,11 +86,9 @@
                 <TableColumn fx:id="colPlaca"
                              text="Placa"
                              prefWidth="100"/>
-
             </columns>
 
         </TableView>
-
     </VBox>
 
 </VBox>

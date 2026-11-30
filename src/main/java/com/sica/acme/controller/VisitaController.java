@@ -38,49 +38,57 @@ public class VisitaController {
     @FXML private Button btnNuevaVisita;
     @FXML private Button btnAprobar;
     @FXML private Button btnRechazar;
-    @FXML private Button btnEntrada;
-    @FXML private Button btnSalida;
     @FXML private Button btnActualizar;
     private Usuario usuario;
+
     private final PermisoService permisoService =
             new PermisoService(new PermisoRepository());
+
     private final AuditoriaService auditoriaService =
             new AuditoriaService(new AuditoriaRepository());
+
     private final VisitaService visitaService =
             new VisitaService(
                     new VisitaRepository(),
                     permisoService,
                     auditoriaService
             );
+
     private final PersonaService personaService =
             new PersonaService(
                     new PersonaRepository(),
                     permisoService,
                     auditoriaService
             );
-    // Servicio para generar códigos QR
+
+    // Servicio para generar códigos QR de visitas.
     private final CodigoQRService codigoQRService =
             new CodigoQRService();
 
     private final Map<Integer, String> nombresPersonas =
             new HashMap<>();
+
     @FXML
     private void initialize() {
         configurarTabla();
     }
+
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
         actualizarPermisos();
         cargarPersonas();
         cargarVisitas();
     }
-    // Configurar las columnas de la tabla
+
+    // Configurar las columnas de la tabla.
     private void configurarTabla() {
+
         colId.setCellValueFactory(data ->
                 new ReadOnlyStringWrapper(
                         String.valueOf(data.getValue().getId())
                 )
         );
+
         colPersona.setCellValueFactory(data -> {
 
             int personaId = data.getValue().getPersonaId();
@@ -146,7 +154,7 @@ public class VisitaController {
         });
     }
 
-    // Cargar permisos del usuario
+    // Cargar permisos del usuario.
     private void actualizarPermisos() {
 
         if (usuario == null) {
@@ -176,20 +184,6 @@ public class VisitaController {
                     )
             );
 
-            btnEntrada.setDisable(
-                    !permisoService.tienePermiso(
-                            usuario,
-                            "registrar_entrada"
-                    )
-            );
-
-            btnSalida.setDisable(
-                    !permisoService.tienePermiso(
-                            usuario,
-                            "registrar_salida"
-                    )
-            );
-
             btnActualizar.setDisable(
                     !permisoService.tienePermiso(
                             usuario,
@@ -206,7 +200,7 @@ public class VisitaController {
         }
     }
 
-    // Cargar personas para mostrar sus nombres
+    // Cargar personas para mostrar sus nombres.
     private void cargarPersonas() {
 
         nombresPersonas.clear();
@@ -234,7 +228,7 @@ public class VisitaController {
         }
     }
 
-    // Consultar visitas registradas
+    // Consultar visitas registradas.
     private void cargarVisitas() {
 
         if (usuario == null) {
@@ -259,7 +253,7 @@ public class VisitaController {
         }
     }
 
-    // Registrar una nueva visita
+    // Registrar una nueva visita.
     @FXML
     private void handleNuevaVisita() {
 
@@ -378,10 +372,13 @@ public class VisitaController {
                     );
 
                     if (cmbAnfitrion.getValue() != null) {
+
                         visita.setAnfitrionId(
                                 cmbAnfitrion.getValue().getId()
                         );
+
                     } else {
+
                         visita.setAnfitrionId(null);
                     }
 
@@ -438,7 +435,7 @@ public class VisitaController {
         }
     }
 
-    // Configurar cómo aparecen las personas en los ComboBox
+    // Configurar cómo aparecen las personas en los ComboBox.
     private void configurarComboPersonas(
             ComboBox<Persona> combo
     ) {
@@ -464,7 +461,7 @@ public class VisitaController {
         });
     }
 
-    // Aprobar visita seleccionada
+    // Aprobar visita seleccionada.
     @FXML
     private void handleAprobarVisita() {
 
@@ -474,7 +471,7 @@ public class VisitaController {
         );
     }
 
-    // Rechazar visita seleccionada
+    // Rechazar visita seleccionada.
     @FXML
     private void handleRechazarVisita() {
 
@@ -484,27 +481,7 @@ public class VisitaController {
         );
     }
 
-    // Registrar entrada
-    @FXML
-    private void handleRegistrarEntrada() {
-
-        ejecutarAccion(
-                "La entrada fue registrada correctamente.",
-                id -> visitaService.registrarEntrada(id, usuario)
-        );
-    }
-
-    // Registrar salida
-    @FXML
-    private void handleRegistrarSalida() {
-
-        ejecutarAccion(
-                "La salida fue registrada correctamente.",
-                id -> visitaService.registrarSalida(id, usuario)
-        );
-    }
-
-    // Mostrar el código QR de la visita seleccionada
+    // Mostrar el código QR de la visita seleccionada.
     @FXML
     private void handleVerQR() {
 
@@ -551,7 +528,7 @@ public class VisitaController {
         }
     }
 
-    // Ejecutar acciones sobre la visita seleccionada
+    // Ejecutar acciones sobre la visita seleccionada.
     private void ejecutarAccion(
             String mensaje,
             OperacionVisita operacion
@@ -595,7 +572,7 @@ public class VisitaController {
         void ejecutar(int id) throws SQLException;
     }
 
-    // Actualizar la tabla
+    // Actualizar la tabla.
     @FXML
     private void handleActualizar() {
 
@@ -603,7 +580,7 @@ public class VisitaController {
         cargarVisitas();
     }
 
-    // Obtener nombre del estado
+    // Obtener nombre del estado.
     private String obtenerNombreEstado(int estadoId) {
 
         return switch (estadoId) {
@@ -619,7 +596,7 @@ public class VisitaController {
         };
     }
 
-    // Mostrar alerta de error
+    // Mostrar alerta de error.
     private void mostrarAlerta(
             String titulo,
             String mensaje
@@ -638,7 +615,7 @@ public class VisitaController {
         alerta.showAndWait();
     }
 
-    // Mostrar mensaje de éxito
+    // Mostrar mensaje de éxito.
     private void mostrarMensaje(
             String titulo,
             String mensaje

@@ -1,13 +1,11 @@
 package com.sica.acme.repository;
 
 import com.sica.acme.infrastructure.database.ConnectionFactory;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
-
 public class PersonaRostroRepository {
 
     public void registrarRostro(
@@ -53,7 +51,8 @@ public class PersonaRostroRepository {
 
                 if (resultado.next()) {
                     return Optional.of(
-                            resultado.getString("ruta_modelo"));
+                            resultado.getString("ruta_modelo")
+                    );
                 }
             }
         }

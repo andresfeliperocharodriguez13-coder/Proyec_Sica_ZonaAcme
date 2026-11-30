@@ -1,9 +1,7 @@
-
 package com.sica.acme.repository;
 
 import com.sica.acme.infrastructure.database.ConnectionFactory;
 import com.sica.acme.model.Persona;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,9 +10,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 public class PersonaRepository implements PersonaRepositoryInterface {
-
     @Override
     public void crear(Persona persona) throws SQLException {
 
@@ -74,6 +70,32 @@ public class PersonaRepository implements PersonaRepositoryInterface {
         }
 
         return personas;
+    }
+
+    @Override
+    public Optional<Persona> buscarPorId(int id) throws SQLException {
+
+        String sql = """
+                SELECT id, nombre, documento_identidad, empresa_id,
+                       tipo_persona, estado_acceso_id, url_foto
+                FROM personas
+                WHERE id = ?
+                """;
+
+        try (Connection connection = ConnectionFactory.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return Optional.of(mapearPersona(resultSet));
+                }
+            }
+        }
+
+        return Optional.empty();
     }
 
     @Override

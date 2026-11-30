@@ -3,7 +3,7 @@ package com.sica.acme.service;
 import com.sica.acme.model.Usuario;
 import com.sica.acme.model.Visita;
 import com.sica.acme.repository.VisitaRepositoryInterface;
-
+import java.time.LocalDate;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -135,6 +135,8 @@ public class VisitaService {
     }
 
     // Registrar la entrada de una persona
+    
+// Registrar la entrada de una persona
     public void registrarEntrada(int id, Usuario usuario)
             throws SQLException {
 
@@ -145,6 +147,13 @@ public class VisitaService {
         if (visita.getEstadoVisitaId() != 4) {
             throw new IllegalStateException(
                     "La visita debe estar aprobada para registrar la entrada.");
+        }
+
+        if (!visita.getFechaProgramada().toLocalDate()
+                .equals(LocalDate.now())) {
+
+            throw new IllegalStateException(
+                    "La entrada solo está permitida en la fecha programada.");
         }
 
         visita.setEstadoVisitaId(1);
@@ -160,6 +169,7 @@ public class VisitaService {
                 "Se registró la entrada de la persona."
         );
     }
+
 
     // Registrar la salida de una persona
     public void registrarSalida(int id, Usuario usuario)
