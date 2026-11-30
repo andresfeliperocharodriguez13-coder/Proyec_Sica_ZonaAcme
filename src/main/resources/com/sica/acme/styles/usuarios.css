@@ -1,0 +1,236 @@
+
+/* =====================================================
+   SICA - GESTIÓN DE USUARIOS
+   ===================================================== */
+
+.usuarios-root {
+    -fx-background-color: #F3F6FC;
+    -fx-font-family: "Segoe UI";
+    -fx-padding: 24px 28px;
+}
+
+/* ENCABEZADO */
+
+.usuarios-header {
+    -fx-padding: 2px 0 5px 0;
+}
+
+.usuarios-titulo {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.usuarios-descripcion {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* TARJETA DEL FORMULARIO */
+
+.usuarios-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E7ECF4;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px 26px;
+    -fx-max-width: 850px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.055),
+        14,
+        0,
+        0,
+        4
+    );
+}
+
+/* TÍTULOS */
+
+.usuarios-subtitulo {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.usuarios-ayuda {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8490A3;
+}
+
+.usuarios-etiqueta {
+    -fx-background-color: #EFF6FF;
+    -fx-background-radius: 20px;
+    -fx-padding: 7px 12px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563EB;
+}
+
+.usuarios-separador {
+    -fx-background-color: #E8EDF4;
+}
+
+/* CAMPOS */
+
+.campo-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.campo-ayuda {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}
+
+.campo-usuario {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #DCE3ED;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 13px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.campo-usuario:focused {
+    -fx-background-color: white;
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(37, 99, 235, 0.10),
+        7,
+        0,
+        0,
+        1
+    );
+}
+
+/* COMBOBOX */
+
+.campo-combo {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #DCE3ED;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 12px;
+    -fx-pref-height: 42px;
+}
+
+.campo-combo:focused {
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+}
+
+.campo-combo .list-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+}
+
+.campo-combo .list-cell:filled:selected {
+    -fx-text-fill: #1E293B;
+}
+
+.campo-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.campo-combo .arrow {
+    -fx-background-color: #64748B;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #DCE3ED;
+}
+
+.combo-box-popup .list-cell {
+    -fx-padding: 10px;
+    -fx-font-size: 12px;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-text-fill: #2563EB;
+}
+
+/* EMPRESA */
+
+.empresa-container {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 10px;
+    -fx-border-color: #DBEAFE;
+    -fx-border-radius: 10px;
+    -fx-padding: 15px;
+}
+
+/* BOTONES */
+
+.usuarios-acciones {
+    -fx-padding: 2px 0;
+}
+
+.boton-registrar-usuario {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 18px;
+    -fx-background-radius: 9px;
+    -fx-cursor: hand;
+}
+
+.boton-registrar-usuario:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.boton-registrar-usuario:disabled {
+    -fx-background-color: #A5BDF2;
+    -fx-opacity: 1;
+}
+
+.boton-limpiar-usuario {
+    -fx-background-color: white;
+    -fx-border-color: #DCE3ED;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 18px;
+    -fx-cursor: hand;
+}
+
+.boton-limpiar-usuario:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #2563EB;
+}
+
+/* MENSAJE DE ESTADO */
+
+.usuarios-estado {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 14px;
+}
+
+.usuarios-estado-icono {
+    -fx-font-size: 10px;
+    -fx-text-fill: #2563EB;
+}
+
+.usuarios-estado-texto {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+/* PIE */
+
+.usuarios-pie {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}

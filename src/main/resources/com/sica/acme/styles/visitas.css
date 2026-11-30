@@ -1,0 +1,187 @@
+
+/* =====================================================
+   SICA - MODULO DE VISITAS
+   Diseño corporativo y moderno
+   ===================================================== */
+
+.empresas-root {
+    -fx-background-color: #F3F6FC;
+    -fx-font-family: "Segoe UI";
+    -fx-padding: 24px;
+}
+
+/* ENCABEZADO */
+
+.empresas-header {
+    -fx-spacing: 7px;
+    -fx-padding: 4px 0 8px 0;
+}
+
+.titulo-seccion {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.descripcion-seccion {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+/* BOTONES */
+
+.boton-primario {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px 19px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.18), 9, 0, 0, 3);
+}
+
+.boton-primario:hover {
+    -fx-background-color: #1D4ED8;
+    -fx-translate-y: -1px;
+}
+
+.boton-primario:pressed {
+    -fx-background-color: #1E40AF;
+    -fx-translate-y: 0;
+}
+
+.boton-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #DCE3EF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #93C5FD;
+    -fx-text-fill: #1D4ED8;
+}
+
+.boton-secundario:pressed {
+    -fx-background-color: #DBEAFE;
+}
+
+/* BOTONES DESHABILITADOS POR PERMISOS */
+
+.boton-primario:disabled,
+.boton-secundario:disabled {
+    -fx-opacity: 0.48;
+    -fx-cursor: default;
+}
+
+/* TARJETA PRINCIPAL */
+
+.empresas-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E5EAF2;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 21px;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.045), 14, 0, 0, 4);
+}
+
+/* TABLA */
+
+.tabla-empresas {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E8EDF5;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 3px;
+}
+
+.tabla-empresas .column-header-background {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.tabla-empresas .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 43px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.tabla-empresas .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 9px;
+}
+
+.tabla-empresas .table-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-padding: 13px 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+
+.tabla-empresas .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 54px;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+}
+
+.tabla-empresas .table-row-cell:odd {
+    -fx-background-color: #FCFDFE;
+}
+
+.tabla-empresas .table-row-cell:hover {
+    -fx-background-color: #F1F7FF;
+}
+
+.tabla-empresas .table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.tabla-empresas .table-row-cell:selected .text {
+    -fx-fill: #1E40AF;
+}
+
+.tabla-empresas .placeholder .label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+}
+
+/* BARRAS DE DESPLAZAMIENTO */
+
+.tabla-empresas .scroll-bar:vertical,
+.tabla-empresas .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.tabla-empresas .scroll-bar .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 8px;
+}
+
+.tabla-empresas .scroll-bar .thumb:hover {
+    -fx-background-color: #94A3B8;
+}
+
+/* SELECCIÓN */
+
+.tabla-empresas:focused .table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.tabla-empresas:focused .table-row-cell:selected .text {
+    -fx-fill: #1D4ED8;
+}

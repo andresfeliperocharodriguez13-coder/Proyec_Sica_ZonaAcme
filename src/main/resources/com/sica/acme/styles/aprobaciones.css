@@ -1,0 +1,207 @@
+
+/* =====================================================
+   SICA - MODULO DE APROBACIONES
+   ===================================================== */
+
+.aprobaciones-root {
+    -fx-background-color: #F3F6FC;
+    -fx-font-family: "Segoe UI";
+    -fx-padding: 24px;
+}
+
+/* ENCABEZADO */
+
+.aprobaciones-header {
+    -fx-spacing: 7px;
+    -fx-padding: 4px 0 8px 0;
+}
+
+.aprobaciones-titulo {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.aprobaciones-descripcion {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+/* BARRA DE ACCIONES */
+
+.aprobaciones-acciones {
+    -fx-spacing: 12px;
+    -fx-padding: 4px 0 8px 0;
+}
+
+/* BOTON APROBAR */
+
+.boton-aprobar {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(22,163,74,0.17), 9, 0, 0, 3);
+}
+
+.boton-aprobar:hover {
+    -fx-background-color: #15803D;
+    -fx-translate-y: -1px;
+}
+
+.boton-aprobar:pressed {
+    -fx-background-color: #166534;
+}
+
+/* BOTON RECHAZAR */
+
+.boton-rechazar {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.boton-rechazar:hover {
+    -fx-background-color: #B91C1C;
+    -fx-translate-y: -1px;
+}
+
+.boton-rechazar:pressed {
+    -fx-background-color: #991B1B;
+}
+
+/* BOTON ACTUALIZAR */
+
+.boton-actualizar {
+    -fx-background-color: white;
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #DCE3EF;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 11px 19px;
+    -fx-cursor: hand;
+}
+
+.boton-actualizar:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #93C5FD;
+    -fx-text-fill: #1D4ED8;
+}
+
+/* BOTONES DESHABILITADOS */
+
+.boton-aprobar:disabled,
+.boton-rechazar:disabled,
+.boton-actualizar:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+/* TARJETA DE SOLICITUDES */
+
+.aprobaciones-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E5EAF2;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 21px;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.045), 14, 0, 0, 4);
+}
+
+.aprobaciones-subtitulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+/* TABLA */
+
+.tabla-aprobaciones {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E8EDF5;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 3px;
+}
+
+.tabla-aprobaciones .column-header-background {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.tabla-aprobaciones .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.tabla-aprobaciones .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10px;
+}
+
+.tabla-aprobaciones .table-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-padding: 13px 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+
+.tabla-aprobaciones .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 56px;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+}
+
+.tabla-aprobaciones .table-row-cell:odd {
+    -fx-background-color: #FCFDFE;
+}
+
+.tabla-aprobaciones .table-row-cell:hover {
+    -fx-background-color: #F1F7FF;
+}
+
+.tabla-aprobaciones .table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.tabla-aprobaciones .table-row-cell:selected .text {
+    -fx-fill: #1E40AF;
+}
+
+.tabla-aprobaciones .placeholder .label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+}
+
+/* SCROLLBAR */
+
+.tabla-aprobaciones .scroll-bar:vertical,
+.tabla-aprobaciones .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.tabla-aprobaciones .scroll-bar .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 8px;
+}
+
+.tabla-aprobaciones .scroll-bar .thumb:hover {
+    -fx-background-color: #94A3B8;
+}
