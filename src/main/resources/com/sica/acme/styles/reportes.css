@@ -1,0 +1,378 @@
+
+/* =====================================================
+   SICA - REPORTES DEL SISTEMA
+   ===================================================== */
+
+.reportes-scroll {
+    -fx-background-color: #F3F6FC;
+    -fx-background: #F3F6FC;
+    -fx-border-color: transparent;
+}
+
+.reportes-scroll > .viewport {
+    -fx-background-color: #F3F6FC;
+}
+
+.reportes-root {
+    -fx-background-color: #F3F6FC;
+    -fx-font-family: "Segoe UI";
+    -fx-padding: 24px 26px 20px 26px;
+}
+
+/* ENCABEZADO */
+
+.reportes-header {
+    -fx-padding: 2px 0 5px 0;
+}
+
+.reportes-titulo {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.reportes-descripcion {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* TARJETAS REALES */
+
+.reporte-personas,
+.reporte-trabajadores,
+.reporte-invitados,
+.reporte-visitas,
+.reporte-incidentes {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 19px;
+    -fx-min-height: 132px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.055),
+        13, 0, 0, 4
+    );
+}
+
+.reporte-personas { -fx-border-color: #DBEAFE; }
+.reporte-trabajadores { -fx-border-color: #D1FAE5; }
+.reporte-invitados { -fx-border-color: #EDE9FE; }
+.reporte-visitas { -fx-border-color: #CFFAFE; }
+.reporte-incidentes { -fx-border-color: #FEE2E2; }
+
+.reporte-etiqueta {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.reporte-valor {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.reporte-valor-pequeno {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16A34A;
+}
+
+.reporte-ayuda {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8490A3;
+}
+
+/* ICONOS */
+
+.icono-personas {
+    -fx-font-size: 17px;
+    -fx-text-fill: #2563EB;
+}
+
+.icono-trabajadores {
+    -fx-font-size: 17px;
+    -fx-text-fill: #16A34A;
+}
+
+.icono-invitados {
+    -fx-font-size: 17px;
+    -fx-text-fill: #7C3AED;
+}
+
+.icono-visitas {
+    -fx-font-size: 17px;
+    -fx-text-fill: #0891B2;
+}
+
+.icono-incidentes {
+    -fx-font-size: 17px;
+    -fx-text-fill: #DC2626;
+}
+
+/* ESTADOS REALES */
+
+.reporte-estados {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E7ECF4;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 21px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.05),
+        14, 0, 0, 4
+    );
+}
+
+.reporte-subtitulo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.reporte-lista-estados {
+    -fx-padding: 5px 0 0 0;
+}
+
+.reporte-estados .descripcion-seccion {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-radius: 8px;
+    -fx-padding: 12px 15px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+}
+
+.reporte-dentro-real {
+    -fx-background-color: #F0FDF4;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px;
+}
+
+/* CENTRO DE MONITOREO */
+
+.monitor-root {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 17px;
+    -fx-border-color: #DCE5F1;
+    -fx-border-radius: 17px;
+    -fx-border-width: 1px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.06),
+        15, 0, 0, 4
+    );
+}
+
+.monitor-titulo {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.monitor-aviso {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #92400E;
+    -fx-background-color: #FEF3C7;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 11px;
+}
+
+.estado-simulacion-activa {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20px;
+    -fx-padding: 7px 11px;
+}
+
+.estado-simulacion-pausada {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #475569;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20px;
+    -fx-padding: 7px 11px;
+}
+
+/* INDICADORES DEMO */
+
+.monitor-card {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-min-height: 112px;
+}
+
+.monitor-card-dentro {
+    -fx-border-color: #BBF7D0;
+}
+
+.monitor-card-entradas {
+    -fx-border-color: #BFDBFE;
+}
+
+.monitor-card-salidas {
+    -fx-border-color: #CFFAFE;
+}
+
+.monitor-card-denegados {
+    -fx-border-color: #FECACA;
+}
+
+.monitor-etiqueta {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.monitor-valor {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+/* PANELES */
+
+.monitor-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E5EAF2;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+}
+
+.monitor-actividad {
+    -fx-padding: 4px 0 0 0;
+}
+
+/* ACTIVIDAD */
+
+.actividad-evento {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 11px;
+    -fx-font-size: 11px;
+    -fx-text-fill: #334155;
+}
+
+.actividad-entrada {
+    -fx-border-color: #BBF7D0;
+}
+
+.actividad-salida {
+    -fx-border-color: #BFDBFE;
+}
+
+.actividad-denegada {
+    -fx-border-color: #FECACA;
+    -fx-background-color: #FFF7F7;
+}
+
+.actividad-sistema {
+    -fx-border-color: #CBD5E1;
+}
+
+/* GRÁFICA */
+
+.chart {
+    -fx-padding: 8px;
+}
+
+.chart-plot-background {
+    -fx-background-color: #FFFFFF;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: #EDF1F6;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #EDF1F6;
+}
+
+.chart-bar {
+    -fx-background-radius: 5px 5px 0 0;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #2563EB;
+}
+
+/* BOTONES */
+
+.monitor-acciones {
+    -fx-padding: 3px 0 0 0;
+}
+
+.boton-iniciar,
+.boton-pausar,
+.boton-reiniciar,
+.boton-actualizar-reportes {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 17px;
+    -fx-background-radius: 9px;
+    -fx-cursor: hand;
+}
+
+.boton-iniciar {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: white;
+}
+
+.boton-iniciar:hover {
+    -fx-background-color: #15803D;
+}
+
+.boton-pausar {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #334155;
+}
+
+.boton-pausar:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.boton-reiniciar {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #475569;
+}
+
+.boton-reiniciar:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.reportes-acciones {
+    -fx-padding: 0 0 2px 0;
+}
+
+.boton-actualizar-reportes {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+}
+
+.boton-actualizar-reportes:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+/* PIE */
+
+.reportes-pie {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}

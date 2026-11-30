@@ -1,79 +1,367 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.sica.acme.controller.ReporteController"
-      spacing="20"
-      styleClass="empresas-root"
-      stylesheets="@../styles/empresas.css">
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sica.acme.controller.ReporteController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="reportes-scroll"
+            stylesheets="@../styles/reportes.css">
 
-    <VBox spacing="5">
-        <Label text="Reportes del sistema"
-               styleClass="titulo-seccion"/>
+    <content>
+        <VBox spacing="20" styleClass="reportes-root">
 
-        <Label text="Resumen general del control de acceso."
-               styleClass="descripcion-seccion"/>
-    </VBox>
+            <!-- ENCABEZADO -->
+            <VBox spacing="7" styleClass="reportes-header">
 
-    <HBox spacing="15">
-        <VBox spacing="8" HBox.hgrow="ALWAYS"
-              styleClass="empresa-card">
-            <Label text="Total de personas"/>
-            <Label fx:id="lblTotalPersonas"
-                   text="0"
-                   styleClass="titulo-seccion"/>
+                <Label text="Reportes del sistema"
+                       styleClass="reportes-titulo"/>
+
+                <Label text="Consulta las estadísticas generales y el comportamiento del control de acceso en Zona Acme."
+                       styleClass="reportes-descripcion"
+                       wrapText="true"/>
+
+            </VBox>
+
+            <!-- INDICADORES REALES -->
+            <HBox spacing="15">
+
+                <VBox spacing="13"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="reporte-personas">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="PERSONAS REGISTRADAS"
+                               styleClass="reporte-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="●" styleClass="icono-personas"/>
+                    </HBox>
+
+                    <Label fx:id="lblTotalPersonas"
+                           text="0"
+                           styleClass="reporte-valor"/>
+
+                    <Label text="Total de personas en el sistema"
+                           styleClass="reporte-ayuda"/>
+
+                </VBox>
+
+                <VBox spacing="13"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="reporte-trabajadores">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="TRABAJADORES"
+                               styleClass="reporte-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="●" styleClass="icono-trabajadores"/>
+                    </HBox>
+
+                    <Label fx:id="lblTrabajadores"
+                           text="0"
+                           styleClass="reporte-valor"/>
+
+                    <Label text="Personal de las empresas"
+                           styleClass="reporte-ayuda"/>
+
+                </VBox>
+
+                <VBox spacing="13"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="reporte-invitados">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="INVITADOS"
+                               styleClass="reporte-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="●" styleClass="icono-invitados"/>
+                    </HBox>
+
+                    <Label fx:id="lblInvitados"
+                           text="0"
+                           styleClass="reporte-valor"/>
+
+                    <Label text="Personas registradas como invitadas"
+                           styleClass="reporte-ayuda"
+                           wrapText="true"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- SEGUNDA FILA -->
+            <HBox spacing="15">
+
+                <VBox spacing="13"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="reporte-visitas">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="TOTAL DE VISITAS"
+                               styleClass="reporte-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="●" styleClass="icono-visitas"/>
+                    </HBox>
+
+                    <Label fx:id="lblTotalVisitas"
+                           text="0"
+                           styleClass="reporte-valor"/>
+
+                    <Label text="Visitas registradas en el sistema"
+                           styleClass="reporte-ayuda"/>
+
+                </VBox>
+
+                <VBox spacing="13"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="reporte-incidentes">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="TOTAL DE INCIDENTES"
+                               styleClass="reporte-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="●" styleClass="icono-incidentes"/>
+                    </HBox>
+
+                    <Label fx:id="lblTotalIncidentes"
+                           text="0"
+                           styleClass="reporte-valor"/>
+
+                    <Label text="Incidentes reportados"
+                           styleClass="reporte-ayuda"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- ESTADOS REALES -->
+            <VBox spacing="15"
+                  styleClass="reporte-estados">
+
+                <VBox spacing="5">
+
+                    <Label text="Visitas por estado"
+                           styleClass="reporte-subtitulo"/>
+
+                    <Label text="Distribución real de las visitas según su situación actual."
+                           styleClass="reporte-ayuda"/>
+
+                </VBox>
+
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="reporte-dentro-real">
+
+                    <Label text="●"
+                           styleClass="icono-trabajadores"/>
+
+                    <Label text="Visitas actualmente dentro:"
+                           styleClass="reporte-ayuda"/>
+
+                    <Label fx:id="lblDentroReal"
+                           text="0"
+                           styleClass="reporte-valor-pequeno"/>
+
+                </HBox>
+
+                <VBox fx:id="contenedorEstados"
+                      spacing="10"
+                      styleClass="reporte-lista-estados"/>
+
+            </VBox>
+
+            <!-- CENTRO DE MONITOREO -->
+            <VBox spacing="18"
+                  styleClass="monitor-root">
+
+                <VBox spacing="7">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10">
+
+                        <Label text="Centro de Monitoreo SICA"
+                               styleClass="monitor-titulo"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="lblEstadoSimulacion"
+                               text="SIMULACIÓN DETENIDA"
+                               styleClass="estado-simulacion-pausada"/>
+
+                    </HBox>
+
+                    <Label text="Simulación de movimientos de acceso para demostración del sistema."
+                           styleClass="reporte-ayuda"
+                           wrapText="true"/>
+
+                    <Label text="MODO DEMOSTRACIÓN · DATOS SIMULADOS · NO MODIFICA LA BASE DE DATOS"
+                           styleClass="monitor-aviso"/>
+
+                </VBox>
+
+                <!-- INDICADORES DEMO -->
+                <HBox spacing="12">
+
+                    <VBox spacing="9"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-card monitor-card-dentro">
+
+                        <Label text="PERSONAS DENTRO"
+                               styleClass="monitor-etiqueta"/>
+
+                        <Label fx:id="lblDemoDentro"
+                               text="4"
+                               styleClass="monitor-valor"/>
+
+                        <Label text="En la simulación"
+                               styleClass="reporte-ayuda"/>
+
+                    </VBox>
+
+                    <VBox spacing="9"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-card monitor-card-entradas">
+
+                        <Label text="ENTRADAS"
+                               styleClass="monitor-etiqueta"/>
+
+                        <Label fx:id="lblDemoEntradas"
+                               text="12"
+                               styleClass="monitor-valor"/>
+
+                        <Label text="Movimientos simulados"
+                               styleClass="reporte-ayuda"/>
+
+                    </VBox>
+
+                    <VBox spacing="9"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-card monitor-card-salidas">
+
+                        <Label text="SALIDAS"
+                               styleClass="monitor-etiqueta"/>
+
+                        <Label fx:id="lblDemoSalidas"
+                               text="8"
+                               styleClass="monitor-valor"/>
+
+                        <Label text="Movimientos simulados"
+                               styleClass="reporte-ayuda"/>
+
+                    </VBox>
+
+                    <VBox spacing="9"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-card monitor-card-denegados">
+
+                        <Label text="DENEGADOS"
+                               styleClass="monitor-etiqueta"/>
+
+                        <Label fx:id="lblDemoDenegados"
+                               text="2"
+                               styleClass="monitor-valor"/>
+
+                        <Label text="Intentos simulados"
+                               styleClass="reporte-ayuda"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- GRÁFICA Y ACTIVIDAD -->
+                <HBox spacing="15">
+
+                    <VBox spacing="13"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-panel">
+
+                        <Label text="Resumen de movimientos"
+                               styleClass="reporte-subtitulo"/>
+
+                        <BarChart fx:id="graficaMovimientos"
+                                  animated="false"
+                                  legendVisible="false"
+                                  categoryGap="35"
+                                  barGap="12"
+                                  prefHeight="270">
+
+                            <xAxis>
+                                <CategoryAxis label="Tipo de movimiento"/>
+                            </xAxis>
+
+                            <yAxis>
+                                <NumberAxis label="Cantidad"
+                                            forceZeroInRange="true"/>
+                            </yAxis>
+
+                        </BarChart>
+
+                    </VBox>
+
+                    <VBox spacing="13"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="monitor-panel">
+
+                        <Label text="Actividad reciente"
+                               styleClass="reporte-subtitulo"/>
+
+                        <Label text="Últimos movimientos generados por la simulación."
+                               styleClass="reporte-ayuda"
+                               wrapText="true"/>
+
+                        <VBox fx:id="contenedorActividad"
+                              spacing="9"
+                              styleClass="monitor-actividad"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- CONTROLES -->
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="monitor-acciones">
+
+                    <Button text="▶  Iniciar simulación"
+                            onAction="#handleIniciarSimulacion"
+                            styleClass="boton-iniciar"/>
+
+                    <Button text="Ⅱ  Pausar"
+                            onAction="#handlePausarSimulacion"
+                            styleClass="boton-pausar"/>
+
+                    <Button text="↻  Reiniciar"
+                            onAction="#handleReiniciarSimulacion"
+                            styleClass="boton-reiniciar"/>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- ACTUALIZAR REPORTES REALES -->
+            <HBox alignment="CENTER_RIGHT"
+                  styleClass="reportes-acciones">
+
+                <Button text="↻  Actualizar reportes reales"
+                        onAction="#handleActualizar"
+                        styleClass="boton-actualizar-reportes"/>
+
+            </HBox>
+
+            <Label text="SICA · Sistema Integrado de Control de Acceso"
+                   styleClass="reportes-pie"/>
+
         </VBox>
+    </content>
 
-        <VBox spacing="8" HBox.hgrow="ALWAYS"
-              styleClass="empresa-card">
-            <Label text="Trabajadores"/>
-            <Label fx:id="lblTrabajadores"
-                   text="0"
-                   styleClass="titulo-seccion"/>
-        </VBox>
-
-        <VBox spacing="8" HBox.hgrow="ALWAYS"
-              styleClass="empresa-card">
-            <Label text="Invitados"/>
-            <Label fx:id="lblInvitados"
-                   text="0"
-                   styleClass="titulo-seccion"/>
-        </VBox>
-    </HBox>
-
-    <HBox spacing="15">
-        <VBox spacing="8" HBox.hgrow="ALWAYS"
-              styleClass="empresa-card">
-            <Label text="Total de visitas"/>
-            <Label fx:id="lblTotalVisitas"
-                   text="0"
-                   styleClass="titulo-seccion"/>
-        </VBox>
-
-        <VBox spacing="8" HBox.hgrow="ALWAYS"
-              styleClass="empresa-card">
-            <Label text="Total de incidentes"/>
-            <Label fx:id="lblTotalIncidentes"
-                   text="0"
-                   styleClass="titulo-seccion"/>
-        </VBox>
-    </HBox>
-
-    <VBox spacing="12" styleClass="empresa-card">
-        <Label text="Visitas por estado"
-               styleClass="titulo-seccion"/>
-
-        <VBox fx:id="contenedorEstados" spacing="8"/>
-    </VBox>
-
-    <HBox alignment="CENTER_RIGHT">
-        <Button text="Actualizar reportes"
-                onAction="#handleActualizar"/>
-    </HBox>
-
-</VBox>
+</ScrollPane>

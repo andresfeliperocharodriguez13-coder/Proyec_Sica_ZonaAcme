@@ -10,85 +10,221 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.sica.acme.controller.PersonaController"
-      stylesheets="@../styles/empresas.css"
+      stylesheets="@../styles/personas.css"
       spacing="20"
-      styleClass="empresas-root">
+      styleClass="personas-root">
 
-    <VBox spacing="6" styleClass="empresas-header">
+    <!-- ENCABEZADO -->
+    <VBox spacing="5" styleClass="personas-header">
+        <Label text="GESTIÓN DE IDENTIDADES"
+               styleClass="personas-eyebrow"/>
 
-        <Label text="Gestión de personas"
-               styleClass="titulo-seccion"/>
+        <Label text="Personas"
+               styleClass="personas-title"/>
 
-        <Label text="Consulta y administra los trabajadores e invitados registrados en Zona Acme."
-               styleClass="descripcion-seccion"
+        <Label text="Administra trabajadores e invitados, sus credenciales y sus permisos de acceso a Zona Acme."
+               styleClass="personas-description"
                wrapText="true"/>
-
     </VBox>
 
-    <HBox spacing="10">
+    <!-- PANEL PRINCIPAL -->
+    <HBox alignment="CENTER_LEFT"
+          spacing="20"
+          styleClass="personas-hero">
 
-        <Button text="+ Nueva persona"
-                onAction="#handleNuevaPersona"
-                styleClass="boton-primario"/>
+        <VBox spacing="9" HBox.hgrow="ALWAYS">
+            <Label text="DIRECTORIO CENTRAL DE PERSONAS"
+                   styleClass="hero-eyebrow"/>
 
-        <Button text="Editar seleccionada"
-                onAction="#handleEditarPersona"
-                styleClass="boton-secundario"/>
+            <Label text="Cada identidad bajo control."
+                   styleClass="hero-title"/>
 
-        <Button text="Actualizar"
-                onAction="#handleActualizar"
-                styleClass="boton-secundario"/>
+            <Label text="Consulta los registros y administra los métodos de identificación QR y reconocimiento facial desde un solo lugar."
+                   wrapText="true"
+                   maxWidth="560"
+                   styleClass="hero-description"/>
+        </VBox>
 
-        <Button text="Registrar mi rostro"
-                onAction="#handleRegistrarRostro"
-                styleClass="boton-primario"/>
+        <VBox alignment="CENTER"
+              spacing="5"
+              styleClass="hero-illustration">
 
-        <Button text="Probar reconocimiento"
-                onAction="#handleProbarReconocimiento"
-                styleClass="boton-secundario"/>
+            <Label text="◉"
+                   styleClass="hero-symbol"/>
+
+            <Label text="SICA"
+                   styleClass="hero-logo"/>
+
+            <Label text="IDENTIFICACIÓN SEGURA"
+                   styleClass="hero-logo-subtitle"/>
+        </VBox>
 
     </HBox>
 
-    <VBox spacing="12"
-          styleClass="empresas-card"
+    <!-- TARJETAS INFORMATIVAS -->
+    <HBox spacing="14">
+
+        <VBox spacing="7"
+              HBox.hgrow="ALWAYS"
+              styleClass="persona-info-card">
+
+            <Label text="01 / DIRECTORIO"
+                   styleClass="info-eyebrow"/>
+
+            <Label text="Trabajadores e invitados"
+                   styleClass="info-title"/>
+
+            <Label text="Información personal y empresarial centralizada."
+                   wrapText="true"
+                   styleClass="info-description"/>
+        </VBox>
+
+        <VBox spacing="7"
+              HBox.hgrow="ALWAYS"
+              styleClass="persona-info-card">
+
+            <Label text="02 / CREDENCIALES"
+                   styleClass="info-eyebrow"/>
+
+            <Label text="QR personal"
+                   styleClass="info-title"/>
+
+            <Label text="Identificación individual mediante credenciales QR."
+                   wrapText="true"
+                   styleClass="info-description"/>
+        </VBox>
+
+        <VBox spacing="7"
+              HBox.hgrow="ALWAYS"
+              styleClass="persona-info-card">
+
+            <Label text="03 / BIOMETRÍA"
+                   styleClass="info-eyebrow"/>
+
+            <Label text="Reconocimiento facial"
+                   styleClass="info-title"/>
+
+            <Label text="Registro y reconocimiento de rostros."
+                   wrapText="true"
+                   styleClass="info-description"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- ACCIONES -->
+    <VBox spacing="12" styleClass="personas-actions">
+
+        <VBox spacing="4">
+            <Label text="Administración de personas"
+                   styleClass="section-title"/>
+
+            <Label text="Registra, modifica y configura la identificación de cada persona."
+                   styleClass="section-description"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+
+            <Button text="+ Nueva persona"
+                    onAction="#handleNuevaPersona"
+                    styleClass="persona-button-primary"/>
+
+            <Button text="Editar seleccionada"
+                    onAction="#handleEditarPersona"
+                    styleClass="persona-button-secondary"/>
+
+            <Button text="Actualizar"
+                    onAction="#handleActualizar"
+                    styleClass="persona-button-secondary"/>
+
+            <Button text="Registrar rostro"
+                    onAction="#handleRegistrarRostro"
+                    styleClass="persona-button-dark"/>
+
+            <Button text="Probar reconocimiento"
+                    onAction="#handleProbarReconocimiento"
+                    styleClass="persona-button-outline"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- DIRECTORIO -->
+    <VBox spacing="13"
+          styleClass="personas-table-card"
           VBox.vgrow="ALWAYS">
 
-        <Label text="Personas registradas"
-               styleClass="titulo-seccion"/>
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Directorio registrado"
+                       styleClass="table-title"/>
+
+                <Label text="Selecciona una persona para consultar o modificar sus datos."
+                       styleClass="table-description"/>
+            </VBox>
+
+            <Label text="ZONA ACME  /  PERSONAS"
+                   styleClass="table-reference"/>
+        </HBox>
 
         <TableView fx:id="tablaPersonas"
-                   styleClass="tabla-empresas"
+                   styleClass="personas-table"
+                   prefHeight="390"
                    VBox.vgrow="ALWAYS">
+
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
 
             <columns>
 
                 <TableColumn fx:id="colId"
                              text="ID"
-                             prefWidth="55"/>
+                             prefWidth="55"
+                             maxWidth="75"/>
 
                 <TableColumn fx:id="colNombre"
-                             text="Nombre"
-                             prefWidth="190"/>
+                             text="PERSONA"
+                             prefWidth="200"/>
 
                 <TableColumn fx:id="colDocumento"
-                             text="Documento"
-                             prefWidth="130"/>
+                             text="DOCUMENTO"
+                             prefWidth="135"/>
 
                 <TableColumn fx:id="colTipo"
-                             text="Tipo"
-                             prefWidth="110"/>
+                             text="TIPO"
+                             prefWidth="115"/>
 
                 <TableColumn fx:id="colEmpresa"
-                             text="Empresa"
-                             prefWidth="160"/>
+                             text="EMPRESA"
+                             prefWidth="165"/>
 
                 <TableColumn fx:id="colEstado"
-                             text="Estado de acceso"
-                             prefWidth="210"/>
+                             text="ESTADO DE ACCESO"
+                             prefWidth="175"/>
 
             </columns>
 
+            <placeholder>
+                <VBox alignment="CENTER" spacing="9">
+                    <Label text="◉" styleClass="empty-icon"/>
+                    <Label text="Todavía no hay personas registradas"
+                           styleClass="empty-title"/>
+                    <Label text="Cuando registres personas aparecerán en este directorio."
+                           styleClass="empty-description"/>
+                </VBox>
+            </placeholder>
+
         </TableView>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="SICA · SISTEMA INTEGRADO DE CONTROL DE ACCESO"
+                   styleClass="table-footer"/>
+
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <Label text="DIRECTORIO DE IDENTIDADES"
+                   styleClass="table-footer"/>
+        </HBox>
 
     </VBox>
 

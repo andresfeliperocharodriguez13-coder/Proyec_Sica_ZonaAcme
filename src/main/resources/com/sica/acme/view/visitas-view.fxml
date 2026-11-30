@@ -10,7 +10,7 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.sica.acme.controller.VisitaController"
-      stylesheets="@../styles/empresas.css"
+      stylesheets="@../styles/visitas.css"
       spacing="20"
       styleClass="empresas-root">
 

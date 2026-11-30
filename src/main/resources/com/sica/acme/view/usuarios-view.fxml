@@ -7,93 +7,164 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.sica.acme.controller.UsuarioController"
-      stylesheets="@../styles/empresas.css"
+      stylesheets="@../styles/usuarios.css"
       spacing="20"
-      styleClass="empresas-root">
+      styleClass="usuarios-root">
 
-    <VBox spacing="6" styleClass="empresas-header">
+    <!-- ENCABEZADO -->
+    <VBox spacing="7" styleClass="usuarios-header">
 
         <Label text="Gestión de usuarios"
-               styleClass="titulo-seccion"/>
+               styleClass="usuarios-titulo"/>
 
-        <Label text="Registra usuarios y asigna sus respectivos roles dentro de Zona Acme."
-               styleClass="descripcion-seccion"
+        <Label text="Administra las cuentas del sistema y asigna los roles correspondientes para controlar el acceso a las funciones de Zona Acme."
+               styleClass="usuarios-descripcion"
                wrapText="true"/>
 
     </VBox>
 
-    <VBox spacing="15" styleClass="empresas-card">
+    <!-- FORMULARIO -->
+    <VBox spacing="18"
+          styleClass="usuarios-card">
 
-        <Label text="Registrar nuevo usuario"
-               styleClass="titulo-seccion"/>
+        <!-- TÍTULO DEL FORMULARIO -->
+        <VBox spacing="5">
 
-        <Separator/>
+            <HBox alignment="CENTER_LEFT" spacing="10">
 
-        <VBox spacing="6">
-            <Label text="Nombre completo"/>
+                <Label text="Registrar nuevo usuario"
+                       styleClass="usuarios-subtitulo"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="NUEVA CUENTA"
+                       styleClass="usuarios-etiqueta"/>
+
+            </HBox>
+
+            <Label text="Completa la información para crear una cuenta en SICA."
+                   styleClass="usuarios-ayuda"/>
+
+        </VBox>
+
+        <Separator styleClass="usuarios-separador"/>
+
+        <!-- NOMBRE -->
+        <VBox spacing="7">
+
+            <Label text="Nombre completo"
+                   styleClass="campo-label"/>
 
             <TextField fx:id="txtNombre"
-                       promptText="Ingresa el nombre completo"/>
+                       promptText="Ingresa el nombre completo"
+                       styleClass="campo-usuario"/>
+
         </VBox>
 
-        <VBox spacing="6">
-            <Label text="Correo electrónico"/>
+        <!-- CORREO -->
+        <VBox spacing="7">
+
+            <Label text="Correo electrónico"
+                   styleClass="campo-label"/>
 
             <TextField fx:id="txtEmail"
-                       promptText="ejemplo@correo.com"/>
+                       promptText="ejemplo@correo.com"
+                       styleClass="campo-usuario"/>
+
         </VBox>
 
-        <VBox spacing="6">
-            <Label text="Contraseña"/>
+        <!-- CONTRASEÑA -->
+        <VBox spacing="7">
+
+            <Label text="Contraseña"
+                   styleClass="campo-label"/>
 
             <PasswordField fx:id="txtContrasena"
-                           promptText="Mínimo 8 caracteres"/>
+                           promptText="Ingresa una contraseña"
+                           styleClass="campo-usuario"/>
+
+            <Label text="La contraseña debe cumplir los requisitos establecidos por el sistema."
+                   styleClass="campo-ayuda"/>
+
         </VBox>
 
-        <VBox spacing="6">
-            <Label text="Rol del usuario"/>
+        <!-- ROL -->
+        <VBox spacing="7">
+
+            <Label text="Rol del usuario"
+                   styleClass="campo-label"/>
 
             <ComboBox fx:id="cbRol"
-                      promptText="Selecciona un rol"
-                      maxWidth="Infinity"/>
+                      promptText="Selecciona el rol del usuario"
+                      maxWidth="Infinity"
+                      styleClass="campo-combo"/>
+
+            <Label text="El rol determina los permisos disponibles para la cuenta."
+                   styleClass="campo-ayuda"/>
+
         </VBox>
 
-        <VBox fx:id="contenedorEmpresa" spacing="6">
+        <!-- EMPRESA -->
+        <VBox fx:id="contenedorEmpresa"
+              spacing="7"
+              styleClass="empresa-container">
 
-            <Label text="Empresa asociada"/>
+            <Label text="Empresa asociada"
+                   styleClass="campo-label"/>
 
             <ComboBox fx:id="cbEmpresa"
                       promptText="Selecciona una empresa"
-                      maxWidth="Infinity"/>
+                      maxWidth="Infinity"
+                      styleClass="campo-combo"/>
+
+            <Label text="Este campo se utiliza para los funcionarios de empresa."
+                   styleClass="campo-ayuda"/>
 
         </VBox>
 
-        <Separator/>
+        <Separator styleClass="usuarios-separador"/>
 
-        <HBox spacing="10">
+        <!-- BOTONES -->
+        <HBox spacing="12"
+              alignment="CENTER_LEFT"
+              styleClass="usuarios-acciones">
 
             <Button fx:id="btnCrear"
-                    text="Registrar usuario"
+                    text="+  Registrar usuario"
                     onAction="#handleCrearUsuario"
-                    styleClass="boton-primario"/>
+                    styleClass="boton-registrar-usuario"/>
 
-            <Button text="Limpiar"
+            <Button text="Limpiar formulario"
                     onAction="#handleLimpiar"
-                    styleClass="boton-secundario"/>
+                    styleClass="boton-limpiar-usuario"/>
 
         </HBox>
 
-        <Label fx:id="lblEstado"
-               text="Completa los datos del formulario."
-               wrapText="true"/>
+        <!-- ESTADO -->
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              styleClass="usuarios-estado">
+
+            <Label text="●"
+                   styleClass="usuarios-estado-icono"/>
+
+            <Label fx:id="lblEstado"
+                   text="Completa los datos del formulario."
+                   wrapText="true"
+                   styleClass="usuarios-estado-texto"/>
+
+        </HBox>
 
     </VBox>
 
+    <!-- PIE -->
+    <Label text="SICA · Administración de usuarios y permisos"
+           styleClass="usuarios-pie"/>
+
 </VBox>
-
-

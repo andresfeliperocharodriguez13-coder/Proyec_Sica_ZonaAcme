@@ -1,3 +1,4 @@
+
 package com.sica.acme.controller;
 
 import com.sica.acme.model.Empresa;
@@ -25,11 +26,12 @@ import java.util.Optional;
 
 import javax.imageio.ImageIO;
 
-import javafx.collections.FXCollections;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -37,6 +39,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -45,9 +48,17 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelReader;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
+
 public class PersonaController {
+
+    // =========================================
+    // TABLA Y COLUMNAS
+    // =========================================
+
     @FXML
     private TableView<Persona> tablaPersonas;
 
@@ -68,6 +79,11 @@ public class PersonaController {
 
     @FXML
     private TableColumn<Persona, String> colEstado;
+
+
+    // =========================================
+    // SERVICIOS
+    // =========================================
 
     private final PersonaService personaService =
             new PersonaService(
@@ -91,12 +107,22 @@ public class PersonaController {
                     new CredencialPersonaRepository()
             );
 
+
+    // =========================================
+    // DATOS DEL CONTROLADOR
+    // =========================================
+
     private Usuario usuario;
 
     private List<Empresa> empresasDisponibles = List.of();
 
     private final Map<Integer, String> nombresEmpresas =
             new HashMap<>();
+
+
+    // =========================================
+    // INICIALIZACIÓN
+    // =========================================
 
     @FXML
     private void initialize() {
@@ -110,11 +136,15 @@ public class PersonaController {
         );
 
         colDocumento.setCellValueFactory(
-                new javafx.scene.control.cell.PropertyValueFactory<>("documentoIdentidad")
+                new javafx.scene.control.cell.PropertyValueFactory<>(
+                        "documentoIdentidad"
+                )
         );
 
         colTipo.setCellValueFactory(
-                new javafx.scene.control.cell.PropertyValueFactory<>("tipoPersona")
+                new javafx.scene.control.cell.PropertyValueFactory<>(
+                        "tipoPersona"
+                )
         );
 
         colEmpresa.setCellValueFactory(
@@ -132,13 +162,179 @@ public class PersonaController {
                         )
                 )
         );
+
+        configurarColumnaNombre();
+        configurarColumnaTipo();
+        configurarColumnaEstado();
     }
 
+
+    // =========================================
+    // AVATARES Y NOMBRES
+    // =========================================
+
+    private void configurarColumnaNombre() {
+
+        colNombre.setCellFactory(columna -> new TableCell<>() {
+
+            private final Circle circulo = new Circle(17);
+
+            private final Label iniciales = new Label();
+
+            private final Label nombre = new Label();
+
+            private final StackPane avatar =
+                    new StackPane(circulo, iniciales);
+
+            private final HBox contenido =
+                    new HBox(10, avatar, nombre);
+
+            {
+                contenido.setAlignment(Pos.CENTER_LEFT);
+
+                circulo.getStyleClass().add("avatar-circle");
+                iniciales.getStyleClass().add("avatar-initials");
+                nombre.getStyleClass().add("avatar-name");
+            }
+
+            @Override
+            protected void updateItem(String valor, boolean vacio) {
+
+                super.updateItem(valor, vacio);
+
+                if (vacio || valor == null || valor.isBlank()) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+
+                nombre.setText(valor);
+                iniciales.setText(obtenerIniciales(valor));
+
+                setGraphic(contenido);
+                setText(null);
+            }
+        });
+    }
+
+
+    // =========================================
+    // TIPO DE PERSONA VISUAL
+    // =========================================
+
+    private void configurarColumnaTipo() {
+
+        colTipo.setCellFactory(columna -> new TableCell<>() {
+
+            private final Label etiqueta = new Label();
+
+            @Override
+            protected void updateItem(String tipo, boolean vacio) {
+
+                super.updateItem(tipo, vacio);
+
+                if (vacio || tipo == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+
+                etiqueta.getStyleClass().setAll("tipo-badge");
+
+                if ("Trabajador".equalsIgnoreCase(tipo)) {
+                    etiqueta.getStyleClass().add("tipo-trabajador");
+                } else {
+                    etiqueta.getStyleClass().add("tipo-invitado");
+                }
+
+                etiqueta.setText(tipo);
+
+                setGraphic(etiqueta);
+                setText(null);
+            }
+        });
+    }
+
+
+    // =========================================
+    // ESTADO DE ACCESO VISUAL
+    // =========================================
+
+    private void configurarColumnaEstado() {
+
+        colEstado.setCellFactory(columna -> new TableCell<>() {
+
+            private final Label etiqueta = new Label();
+
+            @Override
+            protected void updateItem(String estado, boolean vacio) {
+
+                super.updateItem(estado, vacio);
+
+                if (vacio || estado == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+
+                etiqueta.getStyleClass().setAll("estado-badge");
+
+                if ("Activo".equalsIgnoreCase(estado)) {
+                    etiqueta.getStyleClass().add("estado-activo");
+                } else {
+                    etiqueta.getStyleClass().add("estado-restringido");
+                }
+
+                etiqueta.setText(estado);
+
+                setGraphic(etiqueta);
+                setText(null);
+            }
+        });
+    }
+
+
+    // =========================================
+    // OBTENER INICIALES
+    // =========================================
+
+    private String obtenerIniciales(String nombreCompleto) {
+
+        if (nombreCompleto == null || nombreCompleto.isBlank()) {
+            return "?";
+        }
+
+        String[] partes = nombreCompleto.trim().split("\\s+");
+
+        if (partes.length == 1) {
+            return partes[0]
+                    .substring(0, 1)
+                    .toUpperCase();
+        }
+
+        return (
+                partes[0].substring(0, 1)
+                        + partes[partes.length - 1].substring(0, 1)
+        ).toUpperCase();
+    }
+
+
+    // =========================================
+    // RECIBIR USUARIO
+    // =========================================
+
     public void setUsuario(Usuario usuario) {
+
         this.usuario = usuario;
+
         cargarEmpresasDisponibles();
         cargarPersonas();
     }
+
+
+    // =========================================
+    // CARGAR EMPRESAS
+    // =========================================
 
     private void cargarEmpresasDisponibles() {
 
@@ -147,12 +343,14 @@ public class PersonaController {
         }
 
         try {
+
             empresasDisponibles =
                     empresaService.listarEmpresas(usuario);
 
             nombresEmpresas.clear();
 
             for (Empresa empresa : empresasDisponibles) {
+
                 nombresEmpresas.put(
                         empresa.getId(),
                         empresa.getNombre()
@@ -160,6 +358,7 @@ public class PersonaController {
             }
 
         } catch (SecurityException e) {
+
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Acceso denegado",
@@ -167,14 +366,21 @@ public class PersonaController {
             );
 
         } catch (SQLException e) {
+
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Error de conexión",
                     "No fue posible cargar las empresas."
             );
+
             e.printStackTrace();
         }
     }
+
+
+    // =========================================
+    // CARGAR PERSONAS
+    // =========================================
 
     private void cargarPersonas() {
 
@@ -183,6 +389,7 @@ public class PersonaController {
         }
 
         try {
+
             List<Persona> personas =
                     personaService.listarPersonas(usuario);
 
@@ -191,6 +398,7 @@ public class PersonaController {
             );
 
         } catch (SecurityException e) {
+
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Acceso denegado",
@@ -198,22 +406,33 @@ public class PersonaController {
             );
 
         } catch (SQLException e) {
+
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Error de conexión",
                     "No fue posible cargar las personas."
             );
+
             e.printStackTrace();
         }
     }
 
+
+    // =========================================
+    // ACTUALIZAR
+    // =========================================
+
     @FXML
     private void handleActualizar() {
+
         cargarEmpresasDisponibles();
         cargarPersonas();
     }
 
+
+    // =========================================
     // REGISTRAR PERSONA
+    // =========================================
 
     @FXML
     private void handleNuevaPersona() {
@@ -273,6 +492,7 @@ public class PersonaController {
         ComboBox<String> cbEstado = crearComboEstados();
 
         GridPane formulario = new GridPane();
+
         formulario.setHgap(10);
         formulario.setVgap(12);
         formulario.setPadding(new Insets(20));
@@ -350,6 +570,7 @@ public class PersonaController {
         resultado.ifPresent(persona -> {
 
             try {
+
                 personaService.crearPersona(persona, usuario);
 
                 cargarPersonas();
@@ -363,6 +584,7 @@ public class PersonaController {
                 mostrarOpcionesIdentificacion(persona);
 
             } catch (SecurityException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Acceso denegado",
@@ -370,6 +592,7 @@ public class PersonaController {
                 );
 
             } catch (IllegalArgumentException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Datos inválidos",
@@ -377,17 +600,22 @@ public class PersonaController {
                 );
 
             } catch (SQLException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.ERROR,
                         "Error de base de datos",
                         "No fue posible registrar la persona."
                 );
+
                 e.printStackTrace();
             }
         });
     }
 
-    // OPCIONES QR Y REGISTRO FACIAL
+
+    // =========================================
+    // OPCIONES DE IDENTIFICACIÓN
+    // =========================================
 
     private void mostrarOpcionesIdentificacion(Persona persona) {
 
@@ -416,6 +644,7 @@ public class PersonaController {
         );
 
         opciones.setTitle("Identificación de persona");
+
         opciones.setHeaderText(
                 "¿Cómo deseas identificar a " + persona.getNombre() + "?"
         );
@@ -439,22 +668,29 @@ public class PersonaController {
         }
 
         if (respuesta.get() == generarQR) {
+
             mostrarCodigoQR(persona);
 
         } else if (respuesta.get() == registrarRostro) {
+
             registrarRostro(persona);
 
         } else if (respuesta.get() == ambas) {
+
             mostrarCodigoQR(persona);
             registrarRostro(persona);
         }
     }
 
+
+    // =========================================
     // GENERAR Y MOSTRAR QR PERSONAL
+    // =========================================
 
     private void mostrarCodigoQR(Persona persona) {
 
         try {
+
             Image imagenQR =
                     credencialPersonaService.generarCredencial(
                             persona.getId()
@@ -482,6 +718,7 @@ public class PersonaController {
             );
 
             alerta.setTitle("Código QR personal");
+
             alerta.setHeaderText(
                     "Credencial de " + persona.getNombre()
             );
@@ -494,6 +731,7 @@ public class PersonaController {
             );
 
             alerta.setGraphic(vistaQR);
+
             alerta.getDialogPane().setPrefWidth(450);
 
             alerta.getButtonTypes().setAll(
@@ -523,11 +761,15 @@ public class PersonaController {
         }
     }
 
-    // DESCARGAR QR COMO IMAGEN PNG
+
+    // =========================================
+    // DESCARGAR QR COMO PNG
+    // =========================================
 
     private void guardarCodigoQR(Persona persona, Image imagenQR) {
 
         try {
+
             FileChooser selector = new FileChooser();
 
             selector.setTitle("Guardar código QR");
@@ -554,7 +796,9 @@ public class PersonaController {
             }
 
             if (!archivo.getName().toLowerCase().endsWith(".png")) {
-                archivo = new File(archivo.getAbsolutePath() + ".png");
+                archivo = new File(
+                        archivo.getAbsolutePath() + ".png"
+                );
             }
 
             int ancho = (int) imagenQR.getWidth();
@@ -569,6 +813,7 @@ public class PersonaController {
             PixelReader lector = imagenQR.getPixelReader();
 
             for (int y = 0; y < alto; y++) {
+
                 for (int x = 0; x < ancho; x++) {
 
                     imagen.setRGB(
@@ -602,7 +847,10 @@ public class PersonaController {
         }
     }
 
+
+    // =========================================
     // REGISTRO FACIAL
+    // =========================================
 
     @FXML
     private void handleRegistrarRostro() {
@@ -611,16 +859,19 @@ public class PersonaController {
                 tablaPersonas.getSelectionModel().getSelectedItem();
 
         if (personaSeleccionada == null) {
+
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Selección requerida",
                     "Selecciona una persona de la tabla."
             );
+
             return;
         }
 
         registrarRostro(personaSeleccionada);
     }
+
 
     private void registrarRostro(Persona persona) {
 
@@ -645,10 +896,12 @@ public class PersonaController {
 
         if (respuesta.isEmpty()
                 || respuesta.get() != ButtonType.OK) {
+
             return;
         }
 
         try {
+
             reconocimientoFacialService.registrarRostro(
                     persona.getId()
             );
@@ -675,21 +928,27 @@ public class PersonaController {
         }
     }
 
+
+    // =========================================
     // PRUEBA DE RECONOCIMIENTO FACIAL
+    // =========================================
 
     @FXML
     private void handleProbarReconocimiento() {
 
         try {
+
             int personaId =
                     reconocimientoFacialService.reconocerRostro();
 
             if (personaId == -1) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Rostro no reconocido",
                         "No se pudo identificar el rostro."
                 );
+
                 return;
             }
 
@@ -701,12 +960,14 @@ public class PersonaController {
                     .findFirst();
 
             if (personaEncontrada.isEmpty()) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Persona no encontrada",
                         "El modelo reconoció el ID " + personaId
                                 + ", pero no aparece en los registros disponibles."
                 );
+
                 return;
             }
 
@@ -746,7 +1007,10 @@ public class PersonaController {
         }
     }
 
+
+    // =========================================
     // REGISTRAR EMPRESA DESDE EL FORMULARIO
+    // =========================================
 
     private void handleOtraEmpresa(ComboBox<Empresa> cbEmpresa) {
 
@@ -777,6 +1041,7 @@ public class PersonaController {
         txtContacto.setPromptText("Nombre del contacto principal");
 
         GridPane formulario = new GridPane();
+
         formulario.setHgap(10);
         formulario.setVgap(12);
         formulario.setPadding(new Insets(20));
@@ -813,6 +1078,7 @@ public class PersonaController {
         dialog.setResultConverter(boton -> {
 
             if (boton == guardar) {
+
                 return new Empresa(
                         0,
                         txtNombreEmpresa.getText().trim(),
@@ -828,6 +1094,7 @@ public class PersonaController {
         resultado.ifPresent(empresa -> {
 
             try {
+
                 empresaService.crearEmpresa(empresa, usuario);
 
                 int nuevoId = empresa.getId();
@@ -839,6 +1106,7 @@ public class PersonaController {
                 for (Empresa empresaCargada : empresasDisponibles) {
 
                     if (empresaCargada.getId() == nuevoId) {
+
                         cbEmpresa.setValue(empresaCargada);
                         break;
                     }
@@ -851,6 +1119,7 @@ public class PersonaController {
                 );
 
             } catch (SecurityException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Acceso denegado",
@@ -858,6 +1127,7 @@ public class PersonaController {
                 );
 
             } catch (IllegalArgumentException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Datos inválidos",
@@ -865,17 +1135,22 @@ public class PersonaController {
                 );
 
             } catch (SQLException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.ERROR,
                         "Error de base de datos",
                         "No fue posible registrar la empresa."
                 );
+
                 e.printStackTrace();
             }
         });
     }
 
+
+    // =========================================
     // EDITAR PERSONA
+    // =========================================
 
     @FXML
     private void handleEditarPersona() {
@@ -884,18 +1159,23 @@ public class PersonaController {
                 tablaPersonas.getSelectionModel().getSelectedItem();
 
         if (personaSeleccionada == null) {
+
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Selección requerida",
                     "Selecciona una persona de la tabla."
             );
+
             return;
         }
 
         Dialog<Persona> dialog = new Dialog<>();
 
         dialog.setTitle("Editar persona");
-        dialog.setHeaderText("Modificar información de la persona");
+
+        dialog.setHeaderText(
+                "Modificar información de la persona"
+        );
 
         ButtonType guardar = new ButtonType(
                 "Guardar cambios",
@@ -927,7 +1207,9 @@ public class PersonaController {
                 )
         );
 
-        cbTipo.setValue(personaSeleccionada.getTipoPersona());
+        cbTipo.setValue(
+                personaSeleccionada.getTipoPersona()
+        );
 
         ComboBox<Empresa> cbEmpresa = crearComboEmpresas();
 
@@ -951,6 +1233,7 @@ public class PersonaController {
         );
 
         GridPane formulario = new GridPane();
+
         formulario.setHgap(10);
         formulario.setVgap(12);
         formulario.setPadding(new Insets(20));
@@ -1028,6 +1311,7 @@ public class PersonaController {
         resultado.ifPresent(persona -> {
 
             try {
+
                 boolean actualizado =
                         personaService.actualizarPersona(
                                 persona,
@@ -1035,6 +1319,7 @@ public class PersonaController {
                         );
 
                 if (actualizado) {
+
                     cargarPersonas();
 
                     mostrarAlerta(
@@ -1044,6 +1329,7 @@ public class PersonaController {
                     );
 
                 } else {
+
                     mostrarAlerta(
                             Alert.AlertType.WARNING,
                             "Sin cambios",
@@ -1052,6 +1338,7 @@ public class PersonaController {
                 }
 
             } catch (SecurityException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Acceso denegado",
@@ -1059,6 +1346,7 @@ public class PersonaController {
                 );
 
             } catch (IllegalArgumentException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Datos inválidos",
@@ -1066,17 +1354,22 @@ public class PersonaController {
                 );
 
             } catch (SQLException e) {
+
                 mostrarAlerta(
                         Alert.AlertType.ERROR,
                         "Error de base de datos",
                         "No fue posible actualizar la persona."
                 );
+
                 e.printStackTrace();
             }
         });
     }
 
+
+    // =========================================
     // COMPONENTES AUXILIARES
+    // =========================================
 
     private ComboBox<Empresa> crearComboEmpresas() {
 
@@ -1092,6 +1385,7 @@ public class PersonaController {
 
             @Override
             public String toString(Empresa empresa) {
+
                 return empresa == null
                         ? ""
                         : empresa.getNombre();
@@ -1105,6 +1399,7 @@ public class PersonaController {
 
         return combo;
     }
+
 
     private ComboBox<String> crearComboEstados() {
 
@@ -1121,6 +1416,7 @@ public class PersonaController {
         return combo;
     }
 
+
     private int obtenerIdEstado(String estado) {
 
         if ("Activo".equals(estado)) {
@@ -1133,6 +1429,7 @@ public class PersonaController {
 
         return 0;
     }
+
 
     private String obtenerNombreEstado(int estadoId) {
 
@@ -1147,6 +1444,7 @@ public class PersonaController {
         return "Desconocido";
     }
 
+
     private String obtenerNombreEmpresa(Integer empresaId) {
 
         if (empresaId == null) {
@@ -1159,15 +1457,22 @@ public class PersonaController {
         );
     }
 
+
+    // =========================================
+    // ALERTAS
+    // =========================================
+
     private void mostrarAlerta(
             Alert.AlertType tipo,
             String titulo,
             String mensaje) {
 
         Alert alerta = new Alert(tipo);
+
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
+
         alerta.showAndWait();
     }
 }

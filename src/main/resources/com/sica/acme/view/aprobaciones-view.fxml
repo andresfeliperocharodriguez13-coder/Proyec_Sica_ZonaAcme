@@ -10,68 +10,75 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.sica.acme.controller.AprobacionController"
-      stylesheets="@../styles/empresas.css"
+      stylesheets="@../styles/aprobaciones.css"
       spacing="20"
-      styleClass="empresas-root">
+      styleClass="aprobaciones-root">
+    <!-- ENCABEZADO -->
 
-    <VBox spacing="6" styleClass="empresas-header">
+    <VBox spacing="7"
+          styleClass="aprobaciones-header">
 
         <Label text="Aprobaciones de visitas"
-               styleClass="titulo-seccion"/>
+               styleClass="aprobaciones-titulo"/>
 
         <Label text="Revisa las solicitudes de acceso pendientes y decide si las autorizas o rechazas."
-               styleClass="descripcion-seccion"
+               styleClass="aprobaciones-descripcion"
                wrapText="true"/>
 
     </VBox>
 
-    <HBox spacing="10">
+    <!-- ACCIONES -->
+
+    <HBox spacing="12"
+          styleClass="aprobaciones-acciones">
 
         <Button fx:id="btnAprobar"
-                text="Aprobar"
+                text="✓  Aprobar solicitud"
                 onAction="#handleAprobar"
-                styleClass="boton-primario"/>
+                styleClass="boton-aprobar"/>
 
         <Button fx:id="btnRechazar"
-                text="Rechazar"
+                text="✕  Rechazar solicitud"
                 onAction="#handleRechazar"
-                styleClass="boton-secundario"/>
+                styleClass="boton-rechazar"/>
 
         <Button fx:id="btnActualizar"
-                text="Actualizar"
+                text="↻  Actualizar"
                 onAction="#handleActualizar"
-                styleClass="boton-secundario"/>
+                styleClass="boton-actualizar"/>
 
     </HBox>
 
-    <VBox spacing="12"
-          styleClass="empresas-card"
+    <!-- CONTENEDOR DE SOLICITUDES -->
+
+    <VBox spacing="15"
+          styleClass="aprobaciones-card"
           VBox.vgrow="ALWAYS">
 
         <Label text="Solicitudes pendientes"
-               styleClass="titulo-seccion"/>
+               styleClass="aprobaciones-subtitulo"/>
 
         <TableView fx:id="tablaAprobaciones"
-                   styleClass="tabla-empresas"
+                   styleClass="tabla-aprobaciones"
                    VBox.vgrow="ALWAYS">
 
             <columns>
 
                 <TableColumn fx:id="colId"
                              text="ID"
-                             prefWidth="70"/>
+                             prefWidth="80"/>
 
                 <TableColumn fx:id="colPersona"
                              text="Persona"
-                             prefWidth="180"/>
+                             prefWidth="220"/>
 
                 <TableColumn fx:id="colFecha"
                              text="Fecha programada"
-                             prefWidth="200"/>
+                             prefWidth="230"/>
 
                 <TableColumn fx:id="colEstado"
-                             text="Estado"
-                             prefWidth="220"/>
+                             text="Estado de solicitud"
+                             prefWidth="260"/>
 
             </columns>
 

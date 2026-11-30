@@ -1,0 +1,194 @@
+
+/* =====================================================
+   SICA - GESTIÓN DE INCIDENTES
+   ===================================================== */
+
+.incidentes-root {
+    -fx-background-color: #F3F6FC;
+    -fx-font-family: "Segoe UI";
+    -fx-padding: 24px 26px 18px 26px;
+}
+
+/* ENCABEZADO */
+
+.incidentes-header {
+    -fx-padding: 2px 0 5px 0;
+}
+
+.incidentes-titulo {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.incidentes-descripcion {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* ACCIONES */
+
+.incidentes-acciones {
+    -fx-padding: 2px 0 2px 0;
+}
+
+.boton-nuevo-incidente,
+.boton-actualizar-incidentes {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 17px;
+    -fx-background-radius: 9px;
+    -fx-cursor: hand;
+}
+
+.boton-nuevo-incidente {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+}
+
+.boton-nuevo-incidente:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.boton-nuevo-incidente:disabled {
+    -fx-background-color: #A5BDF2;
+    -fx-opacity: 1;
+}
+
+.boton-actualizar-incidentes {
+    -fx-background-color: white;
+    -fx-text-fill: #334155;
+    -fx-border-color: #DCE3ED;
+    -fx-border-radius: 9px;
+}
+
+.boton-actualizar-incidentes:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-text-fill: #2563EB;
+}
+
+.boton-actualizar-incidentes:disabled {
+    -fx-opacity: 0.6;
+}
+
+.incidentes-etiqueta {
+    -fx-background-color: #EFF6FF;
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 13px;
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* TARJETA PRINCIPAL */
+
+.incidentes-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E7ECF4;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 21px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.055),
+        14,
+        0,
+        0,
+        4
+    );
+}
+
+.incidentes-subtitulo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.incidentes-ayuda {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8490A3;
+}
+
+/* TABLA */
+
+.tabla-incidentes {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-radius: 9px;
+    -fx-table-cell-border-color: #F0F2F6;
+    -fx-padding: 2px;
+}
+
+.tabla-incidentes .column-header-background {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 9px 9px 0 0;
+}
+
+.tabla-incidentes .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px;
+    -fx-border-color: transparent transparent #E8EDF4 transparent;
+}
+
+.tabla-incidentes .column-header .label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 9px;
+}
+
+.tabla-incidentes .table-cell {
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+    -fx-padding: 12px 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+
+.tabla-incidentes .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 48px;
+}
+
+.tabla-incidentes .table-row-cell:odd {
+    -fx-background-color: #FBFCFE;
+}
+
+.tabla-incidentes .table-row-cell:hover {
+    -fx-background-color: #F1F6FF;
+}
+
+.tabla-incidentes .table-row-cell:selected {
+    -fx-background-color: #E8F0FF;
+}
+
+.tabla-incidentes .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1D4ED8;
+}
+
+.tabla-incidentes .placeholder .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94A3B8;
+}
+
+.tabla-incidentes .scroll-bar:vertical .thumb,
+.tabla-incidentes .scroll-bar:horizontal .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 8px;
+}
+
+.tabla-incidentes .scroll-bar:vertical,
+.tabla-incidentes .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+/* PIE */
+
+.incidentes-pie {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}

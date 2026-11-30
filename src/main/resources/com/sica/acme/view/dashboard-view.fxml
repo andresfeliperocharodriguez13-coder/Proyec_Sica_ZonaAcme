@@ -3,173 +3,417 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.sica.acme.controller.DashboardController"
-            prefWidth="1100"
-            prefHeight="700"
-            stylesheets="@../styles/dashboard.css"
-            style="-fx-background-color: #f1f5f9;">
+            prefWidth="1280"
+            prefHeight="800"
+            styleClass="dashboard-root"
+            stylesheets="@../styles/dashboard.css">
 
-    <!-- BARRA SUPERIOR -->
+    <!-- ENCABEZADO -->
     <top>
         <HBox alignment="CENTER_LEFT"
               spacing="20"
-              style="-fx-background-color: #0f172a; -fx-padding: 15 25 15 25;">
+              styleClass="topbar">
 
-            <VBox spacing="3">
-                <Label text="SICA"
-                       style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="logo-container">
+                    <Label text="S" styleClass="logo-letra"/>
+                </StackPane>
 
-                <Label text="Sistema Integrado de Control de Acceso"
-                       style="-fx-font-size: 11px; -fx-text-fill: #cbd5e1;"/>
-            </VBox>
+                <VBox spacing="2">
+                    <Label text="SICA" styleClass="logo"/>
+                    <Label text="SISTEMA INTEGRADO DE CONTROL DE ACCESO"
+                           styleClass="topbar-subtitle"/>
+                </VBox>
+            </HBox>
 
-            <HBox HBox.hgrow="ALWAYS"/>
+            <Region HBox.hgrow="ALWAYS"/>
 
             <VBox alignment="CENTER_RIGHT" spacing="3">
                 <Label fx:id="lblNombre"
                        text="Usuario"
-                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                       styleClass="usuario-nombre"/>
 
                 <Label fx:id="lblCorreo"
                        text="correo@ejemplo.com"
-                       style="-fx-font-size: 11px; -fx-text-fill: #cbd5e1;"/>
+                       styleClass="usuario-correo"/>
 
                 <Label fx:id="lblRol"
                        text="Rol"
-                       style="-fx-font-size: 11px; -fx-text-fill: #93c5fd;"/>
+                       styleClass="usuario-rol"/>
             </VBox>
+
+            <StackPane styleClass="usuario-avatar">
+                <Label text="U" styleClass="usuario-avatar-texto"/>
+            </StackPane>
 
             <Button text="Cerrar sesión"
                     onAction="#handleCerrarSesion"
-                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 9 15 9 15;"/>
+                    styleClass="boton-sesion"/>
         </HBox>
     </top>
 
-    <!-- MENÚ LATERAL -->
+    <!-- BARRA LATERAL -->
     <left>
-        <VBox spacing="9"
-              prefWidth="225"
-              style="-fx-background-color: #172554; -fx-padding: 22 14 20 14;">
+        <VBox spacing="7"
+              prefWidth="245"
+              styleClass="sidebar">
 
-            <Label text="MENÚ PRINCIPAL"
-                   style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 0 0 10 8;"/>
+            <VBox spacing="4" styleClass="sidebar-brand">
+                <Label text="ZONA ACME" styleClass="sidebar-brand-title"/>
+                <Label text="Centro de operaciones"
+                       styleClass="sidebar-brand-subtitle"/>
+            </VBox>
+
+            <Label text="ESPACIO DE TRABAJO"
+                   styleClass="menu-titulo"/>
 
             <Button fx:id="btnInicio"
-                    text="Panel principal"
+                    text="⌂     Panel principal"
                     onAction="#handlePanelPrincipal"
                     maxWidth="Infinity"
-                    styleClass="menu-button"/>
+                    styleClass="menu-button menu-button-active"/>
 
             <Label text="ADMINISTRACIÓN"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
+                   styleClass="menu-separador"/>
 
-            <Button text="Usuarios y roles"
+            <Button text="♙     Usuarios y roles"
                     onAction="#handleUsuarios"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Button text="Empresas"
+            <Button text="▦     Empresas"
                     onAction="#handleEmpresas"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Button text="Personas"
+            <Button text="♧     Personas"
                     onAction="#handlePersonas"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
             <Label text="OPERACIONES"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
+                   styleClass="menu-separador"/>
 
-            <Button text="Visitas"
+            <Button text="▤     Visitas"
                     onAction="#handleVisitas"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Button text="Control de acceso"
+            <Button text="⌖     Control de acceso"
                     onAction="#handleControlAcceso"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Button text="Aprobaciones"
+            <Button text="✓     Aprobaciones"
                     onAction="#handleAprobaciones"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Button text="Incidentes"
+            <Button text="⚑     Incidentes"
                     onAction="#handleIncidentes"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
-            <Label text="INFORMACIÓN"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #93c5fd; -fx-padding: 15 0 5 8;"/>
+            <Label text="ANÁLISIS Y SEGUIMIENTO"
+                   styleClass="menu-separador"/>
 
-            <Button text="Reportes"
+            <Button text="▥     Reportes"
                     onAction="#handleReportes"
                     maxWidth="Infinity"
                     styleClass="menu-button"/>
 
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="5" styleClass="sidebar-footer">
+                <Label text="SICA · ZONA ACME"
+                       styleClass="sidebar-footer-title"/>
+                <Label text="Plataforma de seguridad y acceso"
+                       wrapText="true"
+                       styleClass="sidebar-footer-text"/>
+                <Label text="Versión académica"
+                       styleClass="sidebar-version"/>
+            </VBox>
         </VBox>
     </left>
 
-    <!-- CONTENIDO CENTRAL -->
+    <!-- CONTENIDO -->
     <center>
         <StackPane fx:id="contenidoCentral"
-                   style="-fx-background-color: #f1f5f9;">
+                   styleClass="contenido-central">
 
-            <VBox alignment="TOP_LEFT"
-                  spacing="18"
-                  style="-fx-padding: 35;">
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        styleClass="dashboard-scroll">
 
-                <VBox spacing="7">
-                    <Label fx:id="lblTituloContenido"
-                           text="Bienvenido a SICA"
-                           style="-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                <VBox spacing="25" styleClass="contenido">
 
-                    <Label fx:id="lblDescripcionContenido"
-                           text="Sistema de control de acceso de Zona Acme."
-                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                    <!-- TÍTULO -->
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="6">
+                            <Label text="RESUMEN GENERAL"
+                                   styleClass="seccion-etiqueta"/>
+
+                            <Label fx:id="lblTituloContenido"
+                                   text="Bienvenido a SICA"
+                                   styleClass="contenido-titulo"/>
+
+                            <Label fx:id="lblDescripcionContenido"
+                                   text="Supervisa y administra las operaciones de seguridad de Zona Acme."
+                                   wrapText="true"
+                                   styleClass="contenido-descripcion"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- BIENVENIDA -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="20"
+                          styleClass="hero-card">
+
+                        <VBox spacing="12" HBox.hgrow="ALWAYS">
+                            <Label text="SISTEMA INTEGRADO DE CONTROL DE ACCESO"
+                                   styleClass="hero-etiqueta"/>
+
+                            <Label text="La seguridad de Zona Acme, bajo control."
+                                   wrapText="true"
+                                   styleClass="hero-titulo"/>
+
+                            <Label text="Administra personas, empresas, visitas y movimientos desde una plataforma centralizada."
+                                   wrapText="true"
+                                   maxWidth="570"
+                                   styleClass="hero-descripcion"/>
+
+                            <HBox spacing="10">
+                                <Button text="Gestionar personas  →"
+                                        onAction="#handlePersonas"
+                                        styleClass="hero-button"/>
+
+                                <Button text="Control de acceso"
+                                        onAction="#handleControlAcceso"
+                                        styleClass="hero-button-outline"/>
+                            </HBox>
+                        </VBox>
+
+                        <StackPane styleClass="hero-emblema">
+                            <VBox alignment="CENTER" spacing="5">
+                                <Label text="SICA" styleClass="hero-emblema-logo"/>
+                                <Label text="ZONA ACME"
+                                       styleClass="hero-emblema-subtitle"/>
+                                <Label text="SEGURIDAD INTEGRADA"
+                                       styleClass="hero-emblema-caption"/>
+                            </VBox>
+                        </StackPane>
+                    </HBox>
+
+                    <!-- INDICADORES -->
+                    <VBox spacing="13">
+                        <VBox spacing="4">
+                            <Label text="Indicadores del sistema"
+                                   styleClass="bloque-titulo"/>
+
+                            <Label text="Resumen de la actividad registrada en SICA."
+                                   styleClass="bloque-descripcion"/>
+                        </VBox>
+
+                        <HBox spacing="14">
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="♧"
+                                           styleClass="stat-icon stat-blue"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="PERSONAS"
+                                           styleClass="stat-category"/>
+                                </HBox>
+                                <Label text="—" styleClass="stat-number"/>
+                                <Label text="Personas registradas"
+                                       styleClass="stat-description"/>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="●"
+                                           styleClass="stat-icon stat-green"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="DENTRO"
+                                           styleClass="stat-category"/>
+                                </HBox>
+                                <Label text="—" styleClass="stat-number"/>
+                                <Label text="Personas dentro del complejo"
+                                       styleClass="stat-description"/>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="▤"
+                                           styleClass="stat-icon stat-orange"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="VISITAS"
+                                           styleClass="stat-category"/>
+                                </HBox>
+                                <Label text="—" styleClass="stat-number"/>
+                                <Label text="Visitas registradas"
+                                       styleClass="stat-description"/>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="!"
+                                           styleClass="stat-icon stat-red"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="INCIDENTES"
+                                           styleClass="stat-category"/>
+                                </HBox>
+                                <Label text="—" styleClass="stat-number"/>
+                                <Label text="Incidentes registrados"
+                                       styleClass="stat-description"/>
+                            </VBox>
+
+                        </HBox>
+                    </VBox>
+
+                    <!-- ACCESOS RÁPIDOS -->
+                    <VBox spacing="13">
+                        <VBox spacing="4">
+                            <Label text="Accesos rápidos"
+                                   styleClass="bloque-titulo"/>
+                            <Label text="Accede directamente a las funciones principales."
+                                   styleClass="bloque-descripcion"/>
+                        </VBox>
+
+                        <HBox spacing="14">
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="quick-card">
+                                <Label text="♧" styleClass="quick-icon blue"/>
+                                <Label text="Personas"
+                                       styleClass="quick-title"/>
+                                <Label text="Administra trabajadores e invitados, sus datos y credenciales."
+                                       wrapText="true"
+                                       styleClass="quick-description"/>
+                                <Button text="Abrir módulo  →"
+                                        onAction="#handlePersonas"
+                                        styleClass="quick-button"/>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="quick-card">
+                                <Label text="▤" styleClass="quick-icon green"/>
+                                <Label text="Visitas"
+                                       styleClass="quick-title"/>
+                                <Label text="Registra visitas y consulta su estado de autorización."
+                                       wrapText="true"
+                                       styleClass="quick-description"/>
+                                <Button text="Abrir módulo  →"
+                                        onAction="#handleVisitas"
+                                        styleClass="quick-button"/>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="quick-card">
+                                <Label text="⌖" styleClass="quick-icon orange"/>
+                                <Label text="Control de acceso"
+                                       styleClass="quick-title"/>
+                                <Label text="Verifica credenciales y registra entradas y salidas."
+                                       wrapText="true"
+                                       styleClass="quick-description"/>
+                                <Button text="Abrir módulo  →"
+                                        onAction="#handleControlAcceso"
+                                        styleClass="quick-button"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ACTIVIDAD Y PENDIENTES -->
+                    <HBox spacing="14">
+
+                        <VBox spacing="12"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="activity-card">
+
+                            <VBox spacing="4">
+                                <Label text="Actividad reciente"
+                                       styleClass="bloque-titulo"/>
+                                <Label text="Últimos movimientos registrados en el sistema."
+                                       styleClass="bloque-descripcion"/>
+                            </VBox>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="10"
+                                  styleClass="activity-empty">
+                                <Label text="◷" styleClass="activity-empty-icon"/>
+                                <VBox spacing="3">
+                                    <Label text="Actividad pendiente de conexión"
+                                           styleClass="activity-empty-title"/>
+                                    <Label text="Aquí aparecerán los movimientos recientes de SICA."
+                                           wrapText="true"
+                                           styleClass="activity-empty-description"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="12"
+                              prefWidth="280"
+                              styleClass="activity-card">
+
+                            <VBox spacing="4">
+                                <Label text="Centro de atención"
+                                       styleClass="bloque-titulo"/>
+                                <Label text="Acciones que requieren seguimiento."
+                                       styleClass="bloque-descripcion"/>
+                            </VBox>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="10"
+                                  styleClass="attention-item">
+                                <Label text="✓" styleClass="attention-icon"/>
+                                <VBox spacing="3">
+                                    <Label text="Aprobaciones"
+                                           styleClass="attention-title"/>
+                                    <Label text="Revisa las visitas pendientes."
+                                           styleClass="attention-description"/>
+                                </VBox>
+                            </HBox>
+
+                            <Button text="Ir a aprobaciones  →"
+                                    onAction="#handleAprobaciones"
+                                    styleClass="quick-button"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- PIE -->
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="dashboard-footer">
+                        <Label text="SICA · Sistema Integrado de Control de Acceso"
+                               styleClass="footer-text"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="ZONA ACME"
+                               styleClass="footer-text"/>
+                    </HBox>
+
                 </VBox>
-
-                <VBox spacing="12"
-                      maxWidth="Infinity"
-                      style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 25;">
-
-                    <Label text="Panel de administración"
-                           style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
-
-                    <Label text="Desde este panel puedes administrar los usuarios, empresas y personas registradas, gestionar visitas, controlar los accesos y consultar la información del sistema."
-                           wrapText="true"
-                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
-
-                </VBox>
-
-                <VBox spacing="8"
-                      maxWidth="Infinity"
-                      style="-fx-background-color: #dbeafe; -fx-background-radius: 14; -fx-padding: 22;">
-
-                    <Label text="CONTROL Y SEGURIDAD"
-                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1d4ed8;"/>
-
-                    <Label text="SICA centraliza la gestión de accesos de Zona Acme."
-                           wrapText="true"
-                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
-
-                    <Label text="Utiliza el menú lateral para ingresar a cada módulo del sistema."
-                           wrapText="true"
-                           style="-fx-font-size: 13px; -fx-text-fill: #1e40af;"/>
-
-                </VBox>
-
-            </VBox>
-
+            </ScrollPane>
         </StackPane>
     </center>
 

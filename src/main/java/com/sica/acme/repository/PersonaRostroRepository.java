@@ -1,13 +1,19 @@
 package com.sica.acme.repository;
 
 import com.sica.acme.infrastructure.database.ConnectionFactory;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
+
 public class PersonaRostroRepository {
 
+    /**
+     * Registra o actualiza la ruta del modelo facial
+     * asociado a una persona.
+     */
     public void registrarRostro(
             int personaId,
             String rutaModelo) throws SQLException {
@@ -32,6 +38,9 @@ public class PersonaRostroRepository {
         }
     }
 
+    /**
+     * Busca la ruta del modelo facial de una persona.
+     */
     public Optional<String> buscarRutaModelo(
             int personaId) throws SQLException {
 
@@ -60,6 +69,9 @@ public class PersonaRostroRepository {
         return Optional.empty();
     }
 
+    /**
+     * Comprueba si una persona tiene un rostro registrado.
+     */
     public boolean tieneRostroRegistrado(
             int personaId) throws SQLException {
 
